@@ -1,0 +1,622 @@
+{
+  "schema_version": 1,
+  "status": "checked_core_extension",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "dependency_revisions": {
+    "Cli": "50810f72af7618bee62fe9800dc26e806c188703",
+    "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+    "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+    "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+    "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+    "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+    "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+  },
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "audited_theorems": {
+    "HomogeneousPolicy.addObservation_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.addObservation_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.armSimplexPoint_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.armSimplexPoint_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.armSimplexPoint_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.armSimplex_hasDirichletNormalization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.average_comm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.average_const": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.average_div_const": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.average_equiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.average_mul_const": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.average_perm_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.average_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.average_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.balanced_bias_formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.balanced_dirichlet_conditional_exposure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.balanced_dirichlet_exposure_from_normalization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.balanced_exposure_as_icc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.categorical_marginal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.categorical_mass_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.categorical_mass_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.categorical_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.categorical_product_expectation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.complete_randomization_armMean_unbiased": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.complete_randomization_population_unbiased": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.complete_randomization_population_unit_gate_unbiased": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.complete_randomization_unitDM_unbiased": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.complete_randomization_unitDM_unbiased_pooled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.concrete_balanced_dirichlet_exposure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.concrete_dirichlet_assignment_mass_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.concrete_dirichlet_assignment_mass_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.concrete_dirichlet_conditional_exposure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.concrete_dirichlet_exposure_bias": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.concrete_dirichlet_posterior_mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.conditionalExposure_from_pair_masses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.conditioned_failure_probability_tendsto_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.coordinateCons_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.coordinateSimplexPoint_chart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.coordinateSimplexPoint_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.coordinateSimplex_dirichlet_integral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.coordinateSimplex_first_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.coordinateSimplex_slice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.coordinate_lintegral_scaling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.dirichletKernel_tilt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.dirichletNormalization_reindex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.dirichletNormalizer_observation_ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.dirichletNormalizer_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.dirichlet_assignment_integrable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.dirichlet_assignment_marginal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.dirichlet_assignment_mass_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.dirichlet_assignment_mass_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.dirichlet_conditional_exposure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.dirichlet_exposure_bias_from_normalization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.dirichlet_first_moment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.dirichlet_posterior_mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.empty_arm_probability_tendsto_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.integrable_clusterArmMean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.integrable_unitDM": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.integral_average": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.intercepts_cancel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.jacobianInterval_beta_integral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.jacobianInterval_lintegral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.library_conditional_exposure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.library_marginal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.library_mass_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.library_mass_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.library_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.linear_arm_total_ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.linear_pooledDM_probability_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.linear_selected_integral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.lintegral_coordinateCons": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.mixing_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.mixture_conditional_exposure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.mixture_marginal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.mixture_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.momentBias_from_balanced_moments": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.openCoordinateSimplex_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.pairMass_self": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.partial_interference": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.pooledArmRatio_eventually_positive_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.pooledArmRatio_strong_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.pooledDM_probability_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.pooledDM_strong_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.populationGate_eq_unit_average": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.positive_shape_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.real_beta_integral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.sampleGate_eq_pooledGate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.selected_linear_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.selected_observation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.shuffled_armCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.shuffled_marginal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.shuffled_unit_denominator_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.simplexChartPoint_last": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.simplexChartPoint_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.simplexChartPoint_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.simplexChartPoint_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.simplexChartVolume_real_univ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.simplexChart_coordinate_measure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.simplexChart_hasDirichletNormalization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.simplexChart_kernel_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.simplexFreeCoordinates_eq_point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.simplexFreeCoordinates_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.simplexFreeCoordinates_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.unitArmMean_eq_clusterArmMean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.unitDM_eq_clusterDM": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.unitIntervalVolume_univ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.weightedSum_dirichlet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.weightedSum_library": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.weightedSum_mixture": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.weighted_control_moments": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HomogeneousPolicy.weighted_treated_moments": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "source_sha256": {
+    "HomogeneousPolicy.lean": "9e6285e2d5550a20377ca87b22bcbdcdc57e93ecf94769d7c01aea56ece72bb5",
+    "HomogeneousPolicy/AxiomAudit.lean": "633d9102068663fd4eac5a2c2ad41d2fd2bfc9ce9acca425afa0226f56dcce4d",
+    "HomogeneousPolicy/Basic.lean": "5019b8b9010b3634716550939be467e87c10c8d52077c19a6d03d2339200a415",
+    "HomogeneousPolicy/BiasAlgebra.lean": "49bb473bd8c2cc007e6aade09cedda776a03106af57d0554334a0a6db59e9f5b",
+    "HomogeneousPolicy/CompleteRandomization.lean": "e788a6544f459ea4b26a9f91f6c45ecd53e41df8204c6f583e2afdcb47d56d11",
+    "HomogeneousPolicy/ConcreteDirichlet.lean": "3d6748629d69480e4d80abe160497f408205c5d9f7ba22249b7092412cbe91f8",
+    "HomogeneousPolicy/DirichletMoments.lean": "ac5d92076fdb5fbc11794220f9729839df4cc6b35d0ed3d1c46c117890aba817",
+    "HomogeneousPolicy/ExposureMoments.lean": "4c7cc4b5630e063eee6414db36988f3f095f49a8e47cf88783961494faa8dad3",
+    "HomogeneousPolicy/FiniteExpectation.lean": "026516c0d0249a3137b90ea2ff4263d052212ae359e663da619b736f74e1e402",
+    "HomogeneousPolicy/LinearMean.lean": "797f544cdd946b89d9a01ef5692c22e7b44dba091e3ed80469c2074ec7c11925",
+    "HomogeneousPolicy/NormalizationAudit.lean": "fd09053c0fb41055ea2c2f417cfef5c9aae6bb98d8e2893a4c4acdfb231bef0d",
+    "HomogeneousPolicy/RatioLimit.lean": "e6e97023ffe4e9d5aa3760ff246a6e9ced37a1764d7938c0cff80b1f9ee8fd5a",
+    "HomogeneousPolicy/SimplexCoordinates.lean": "88d15c4ff87747c34581b7ba63f0fdd3f1bf0cc3606b217da07d71c8688b528c",
+    "HomogeneousPolicy/SimplexNormalization.lean": "2d9108f3021fe706e0dc32b0475e979508c979bdf5b69b6ed3746967a18890da",
+    "HomogeneousPolicy/Superpopulation.lean": "af769409f7a22fde60f8a6d93f25bc78e5f44c90bf2cbf5352e420ab21a9250f",
+    "lakefile.toml": "62788d9dd1fa6e41bed5896f98dfc251297be6731cae109c9b6f34bcc57ca7d3",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "lake-manifest.json": "7d104a9ea87ab639ed12a2d5a676924d88e34ae709de22545f4bb66661628938",
+    ".gitignore": "4f84d75352b5d0ed827657acd004539374371a17a57f9a4a03a47049505b1d5c",
+    "DERIVATIONS.md": "675dfc97ae5638b796eaa9bade0fc375d09fbfbfbe1e6eaba4357e0e491a1633",
+    "PROOF_MAP.md": "f353002ce840ad8a02d9ff33dc1c0f90d41bdb268b5c3dce22e83b3d9ef2aa32",
+    "README.md": "7b16dd757ff1cbe74a428ca384d53f5d594c0a51b8c9822e10f9f636ad0e0dd5",
+    "scripts/check.py": "c3fb56b0c0c053b8ee925a649ce5b80d4ea493a14da63c3831429d9acc59ba2b",
+    "scripts/lake": "ed632fecfd6c952d3f2c10f88d0cee0a97bf2bfe579e036cdad10a67f95e34bc",
+    "scripts/setup": "ef0c7517d1cb979ae504dc424c76e6d74dd007044924ad0a81c0385f1e06ec77",
+    "scripts/test_check.py": "f9a7376ebde4617a9bbaa1ff7275fb97202e06c9911ccc0ec24b49cd0e93eef6",
+    "scripts/test_moments.py": "ed0e89ac37fb3b9e8429d858c16272b46db950b3c83d7cc347f96b2cd825b79f"
+  },
+  "scope": {
+    "conditional_on_sample_proposition_1": "proved for uniform slot permutations",
+    "positive_unit_denominators": "proved under nonempty units and positive arm slots",
+    "bias_formula_algebra": "proved for supplied balanced moment functions",
+    "superpopulation_expectation": "proved under integrability and identical cluster contrast laws",
+    "dirichlet_moment_derivation": "proved for the concrete Dirichlet law without a normalization hypothesis",
+    "dirichlet_normalizing_integral": "proved by Beta-integral induction and transport to coordinate Lebesgue measure",
+    "simplex_reference_measure": "chart pushforward proved equal to Lebesgue measure restricted to the open coordinate simplex",
+    "concrete_dirichlet_theorem_types": "checked; no HasDirichletNormalization hypothesis",
+    "finite_library_exposure_moments": "proved from product categorical assignment masses and deployment weights",
+    "dm_probability_limit": "proved from the cluster strong law and positive mean counts",
+    "linear_mean_limit": "proved from integrable unit moments and zero selected residual moments",
+    "empty_arm_conditioning": "empty probability vanishes; conditioning on events with probability tending to one preserves consistency"
+  }
+}

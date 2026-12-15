@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Fetch the locked dependencies and only the Mathlib cache needed by this project.
+set -euo pipefail
+
+formal_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [[ ! -f "$formal_root/lake-manifest.json" ]]; then
+  echo "Missing lake-manifest.json; restore the committed lockfile before setup." >&2
+  exit 1
+fi
+export MATHLIB_NO_CACHE_ON_UPDATE=1
+"$formal_root/scripts/lake" exe cache get \
+  Mathlib.Basic.Real.Basic \
+  Mathlib.Algebra.BigOperators.Field \
+  Mathlib.Data.Fintype.BigOperators \
+  Mathlib.Data.Fintype.Perm \
+  Mathlib.GroupTheory.Perm.Basic \
+  Mathlib.Tactic.FieldSimp \
+  Mathlib.Tactic.Ring \
+  Mathlib.Probability.IdentDistrib \
+  Mathlib.Probability.StrongLaw \
+  Mathlib.MeasureTheory.Function.ConvergenceInMeasure \
+  Mathlib.MeasureTheory.Integral.Bochner.Basic \
+  Mathlib.Algebra.BigOperators.Ring.Finset \
+  Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset \
+  Mathlib.Algebra.Order.BigOperators.Group.Finset \
+  Mathlib.Analysis.SpecialFunctions.Gamma.Basic \
+  Mathlib.Analysis.SpecialFunctions.Pow.Real \
+  Mathlib.MeasureTheory.Function.SpecialFunctions.Basic \
+  Mathlib.Probability.Distributions.Beta \
+  Mathlib.MeasureTheory.Integral.Prod \
+  Mathlib.MeasureTheory.Measure.Haar.NormedSpace \
+  Mathlib.MeasureTheory.Constructions.Pi

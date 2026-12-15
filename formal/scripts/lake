@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+formal_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+local_bin="$formal_root/.toolchain/lean-4.36.0-darwin_aarch64/bin"
+if [[ -x "$local_bin/lake" ]]; then
+  export PATH="$local_bin:$PATH"
+fi
+if ! command -v lake >/dev/null 2>&1; then
+  echo "Lake was not found. Install Lean/Elan as described in formal/README.md." >&2
+  exit 127
+fi
+export MATHLIB_CACHE_DIR="$formal_root/.cache/mathlib"
+cd "$formal_root"
+exec lake "$@"

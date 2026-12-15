@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-15",
+  "status": "passed",
+  "data_scope": "synthetic simulation results only; no Facebook-derived data files",
+  "R_version": "4.4.2",
+  "project_library_restore": {
+    "status": "passed",
+    "locked_packages": 28,
+    "initial_library": "empty",
+    "package_source": "local renv cache populated from installed packages matching the lockfile"
+  },
+  "checks": {
+    "figure_1_generation": "passed",
+    "figure_3_generation": "passed",
+    "simulation_tables": "both byte-identical to the expected manuscript tables",
+    "smoke_test": {
+      "status": "passed",
+      "cells": 12,
+      "replications_per_cell": 12,
+      "workers": 2
+    },
+    "distributed_bundle_overwrite_guard": "passed",
+    "missing_project_library_guard": "passed",
+    "unexpected_data_file_guard": "passed",
+    "formal_theorems": 111,
+    "formal_python_tests": 12
+  },
+  "full_production_rerun": false,
+  "online_package_download_tested": false
+}

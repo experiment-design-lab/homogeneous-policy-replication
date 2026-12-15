@@ -1,0 +1,10 @@
+{
+  "lean_release": "v4.36.0",
+  "compiler_download_url": "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-darwin_aarch64.tar.zst",
+  "compiler_archive_sha256_verified": "49acada8749ad1343eff1224a3d2510ac61ed53363d37b5e738e8c587e7deabd",
+  "compiler_installation": "formal/.toolchain/lean-4.36.0-darwin_aarch64",
+  "mathlib_tag": "v4.36.0",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "setup_date": "2026-12-15",
+  "global_shell_profile_changed": false
+}
