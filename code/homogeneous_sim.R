@@ -274,7 +274,7 @@ if (run_options$smoke) {
   }
 } else {
   checkpoint_path <- if (is.null(run_options$checkpoint)) {
-    "../data/homogeneous_sims_v2.rds"
+    "../data/homogeneous_sims.rds"
   } else {
     run_options$checkpoint
   }

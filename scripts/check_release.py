@@ -12,7 +12,7 @@ if missing:
     raise SystemExit(f"Missing release files: {missing}")
 # Check every visible file in data/, even if Git ignores it.
 actual_data = {str(path.relative_to(root)) for path in (root / "data").rglob("*") if path.is_file()}
-if actual_data != {"data/README.md", "data/homogeneous_sims_v2.rds"}:
+if actual_data != {"data/README.md", "data/homogeneous_sims.rds"}:
     raise SystemExit("Unexpected data files; distribute only the synthetic simulation bundle.")
 result = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
                         cwd=root, check=True, capture_output=True)

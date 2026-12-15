@@ -1,6 +1,6 @@
 # Synthetic simulation data
 
-`homogeneous_sims_v2.rds` is the completed simulation bundle for Figure 3 and the simulation tables.
+`homogeneous_sims.rds` is the completed simulation bundle for Figure 3 and the simulation tables.
 It contains 340 design cells, 1,000 replications per cell, the configuration, deterministic cell seeds, source and runtime metadata, and arm-level and estimator-level summaries and diagnostics.
 The data-generating process is specified in `code/homogeneous_sim.R`.
 The bundle contains synthetic results rather than Facebook observations or aggregate application estimates.

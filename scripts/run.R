@@ -36,7 +36,7 @@ if (task == "render") {
   }
   checkpoint <- sub("^--checkpoint=", "", tail(grep("^--checkpoint=", args, value = TRUE), 1L))
   if (normalizePath(checkpoint, mustWork = FALSE) ==
-      normalizePath("../data/homogeneous_sims_v2.rds")) {
+      normalizePath("../data/homogeneous_sims.rds")) {
     stop("Keep the distributed simulation bundle unchanged; use a different checkpoint.", call. = FALSE)
   }
   run_script("homogeneous_sim.R", c(if (task == "simulate") "--mode=fresh" else "--mode=resume", args))

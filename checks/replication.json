@@ -26,5 +26,6 @@
     "formal_python_tests": 12
   },
   "full_production_rerun": false,
-  "online_package_download_tested": false
+  "online_package_download_tested": false,
+  "bundle_filename": "data/homogeneous_sims.rds"
 }

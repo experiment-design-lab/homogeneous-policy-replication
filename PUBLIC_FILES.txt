@@ -8,7 +8,7 @@ code/homogeneous_sim.R
 code/render_homogeneous_outputs.R
 code/target_rho.R
 data/README.md
-data/homogeneous_sims_v2.rds
+data/homogeneous_sims.rds
 formal/.gitignore
 formal/DERIVATIONS.md
 formal/HomogeneousPolicy.lean

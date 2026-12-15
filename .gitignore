@@ -21,7 +21,7 @@
 !/code/target_rho.R
 /data/*
 !/data/README.md
-!/data/homogeneous_sims_v2.rds
+!/data/homogeneous_sims.rds
 /formal/*
 !/formal/.gitignore
 !/formal/DERIVATIONS.md

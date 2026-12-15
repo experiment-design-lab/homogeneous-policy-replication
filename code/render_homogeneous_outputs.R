@@ -14,7 +14,7 @@ if (length(args) > 1L ||
   )
 }
 bundle_path <- if (length(args) == 0L) {
-  "../data/homogeneous_sims_v2.rds"
+  "../data/homogeneous_sims.rds"
 } else {
   sub("^--bundle=", "", args)
 }
@@ -60,10 +60,10 @@ if (length(bundle$cells) != expected_cells) {
 }
 engine_md5 <- unname(tools::md5sum("homogeneous_sim.R"))
 # The saved production run predates only presentation-level figure/export and
-# diagnostics-export cleanup; accept that exact pair while rejecting any other mismatch.
+# diagnostics-export and bundle-filename cleanup; accept only this exact pair.
 presentation_only_revision <-
   identical(bundle$source$md5, "e1941c571b596dd9d3b762e5f9ba808e") &&
-  identical(engine_md5, "b587533255f7120e086ed67b9d763cf7")
+  identical(engine_md5, "2eeff521abdc6fd7e8cda2e34fef69c5")
 if (!identical(bundle$source$md5, engine_md5) && !presentation_only_revision) {
   stop(
     "The saved bundle does not match code/homogeneous_sim.R; do not render mixed-provenance outputs.",

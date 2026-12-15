@@ -64,7 +64,7 @@ The checksum comparison in `check_outputs.py` applies to outputs rendered from t
 The simulation uses deterministic cell-specific seeds and records its configuration, runtime, package versions, and diagnostics.
 The production run needed no assignment redraws or linear-model fallback estimates.
 The paper's suggestion to use common random numbers is prospective; the distributed production simulation uses separate cell seeds.
-The renderer accepts the recorded production source hash and the documented presentation-only revision without changing simulation summaries.
+The renderer accepts the recorded production source hash and the documented presentation and bundle-filename revision without changing simulation summaries.
 The exact pair of permitted hashes is checked in `code/render_homogeneous_outputs.R`.
 
 ## Lean companion
