@@ -37,8 +37,10 @@ formal/scripts/setup
 formal/scripts/test_check.py
 formal/scripts/test_moments.py
 paper/README.md
-paper/figures/.gitkeep
-paper/tables/.gitkeep
+paper/figures/homog03.pdf
+paper/figures/target_rho.png
+paper/tables/homogeneous_sim_results.tex
+paper/tables/homogeneous_sim_results_summary.tex
 release-manifest.json
 renv.lock
 scripts/check_outputs.py

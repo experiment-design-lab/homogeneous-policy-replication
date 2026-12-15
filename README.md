@@ -2,7 +2,7 @@
 
 Replication materials for the paper by Molly Offer-Westort and Drew Dimmery.
 This repository reproduces Figure 1, Figure 3, and the simulation tables, and provides the Lean companion.
-Facebook-derived data are not distributed, so Figure 2 and the application analysis cannot be reproduced from this repository.
+Figure 2 and the application analysis require data that are not included in this repository.
 
 ## Setup
 
@@ -19,6 +19,9 @@ The first setup requires internet access; installing source packages may also re
 
 ## Reproduce the figures and tables
 
+The generated figures and tables are included under `paper/`.
+Regenerate and check them with:
+
 ```sh
 Rscript --vanilla scripts/run.R render
 python3 scripts/check_outputs.py
@@ -28,12 +31,12 @@ The render command reads `data/homogeneous_sims.rds` and writes:
 
 | Paper output | File |
 |---|---|
-| Figure 1: assignment regimes | `paper/figures/target_rho.png` |
-| Figure 3: simulation RMSE | `paper/figures/homog03.pdf` |
-| Simulation results at each estimator's minimum-RMSE design | `paper/tables/homogeneous_sim_results_summary.tex` |
-| Selected simulation results | `paper/tables/homogeneous_sim_results.tex` |
+| Figure 1: assignment regimes | [paper/figures/target_rho.png](paper/figures/target_rho.png) |
+| Figure 3: simulation RMSE | [paper/figures/homog03.pdf](paper/figures/homog03.pdf) |
+| Simulation results at each estimator's minimum-RMSE design | [paper/tables/homogeneous_sim_results_summary.tex](paper/tables/homogeneous_sim_results_summary.tex) |
+| Selected simulation results | [paper/tables/homogeneous_sim_results.tex](paper/tables/homogeneous_sim_results.tex) |
 
-The output check verifies that both tables match the paper's tables exactly and that both figures exist.
+The output check verifies both table files and the presence of both figures.
 Image-file bytes can vary across graphics devices, fonts, and operating systems.
 
 ## Run the simulations
@@ -89,4 +92,4 @@ python3 scripts/check_release.py
 ```
 
 This verifies the file list in `PUBLIC_FILES.txt`, the source and input checksums in `release-manifest.json`, and the contents of `data/`.
-Generated outputs, checkpoints, and dependency libraries are ignored by Git.
+Checkpoints and dependency libraries are ignored by Git.

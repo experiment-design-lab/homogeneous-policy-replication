@@ -147,6 +147,9 @@ render_xtable <- function(matrix, caption, label, header_commands, path, alignme
     "\\begin{tabular}{", alignment, "}"
   )
   text[end] <- "\\end{tabular}\n\\end{adjustbox}"
+  text <- sub("[[:blank:]]+$", "", text)
+  captions <- grepl("^\\\\caption\\{", text)
+  text[captions] <- gsub("(?<=[.!?]) +(?=[A-Z])", "\n", text[captions], perl = TRUE)
   writeLines(text, path)
 }
 

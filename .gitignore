@@ -67,6 +67,8 @@
 !/formal/scripts/test_check.py
 !/formal/scripts/test_moments.py
 /paper/figures/*
-!/paper/figures/.gitkeep
+!/paper/figures/homog03.pdf
+!/paper/figures/target_rho.png
 /paper/tables/*
-!/paper/tables/.gitkeep
+!/paper/tables/homogeneous_sim_results.tex
+!/paper/tables/homogeneous_sim_results_summary.tex
