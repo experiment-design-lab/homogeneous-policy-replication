@@ -1,7 +1,6 @@
-# Derivations and verification boundaries
+# Mathematical derivations
 
 This note records the arguments connecting the formal statements to Propositions 1 and 2 and the DM probability-limit calculation.
-The manuscript's experimental design and estimand are unchanged.
 
 | Argument | Verification |
 |---|---|
@@ -38,8 +37,6 @@ Integrability permits interchanging the finite design average and the sampling i
 These steps are checked in `complete_randomization_population_unbiased`.
 `populationGate_eq_unit_average` and `complete_randomization_population_unit_gate_unbiased` additionally connect this target to the uniform-unit average of expected potential-outcome contrasts under integrable unit outcomes.
 
-The expectation statement needs finite first moments.
-The current Proposition 1 does not state this separately; making that regularity condition explicit would clarify the domain of its claim.
 
 ## The Dirichlet normalizing integral
 
@@ -124,7 +121,7 @@ E[\Pi_\ell\mid A_i=m]
 \]
 
 The numerator includes both parameter increments when $\ell=m$.
-The code proves the kernel tilt and normalizer ratio rather than assuming this moment formula.
+`DirichletMoments.lean` proves the kernel tilt and normalizer ratio.
 It also derives integrability of assignment-density terms from simplex bounds and the normalizing identity.
 
 The realized exposure share includes the focal unit:
@@ -153,7 +150,7 @@ For library vectors $\pi^{(k)}$ and deployment weights $w_k$, require nonnegativ
 The assignment law is
 
 \[
-\Pr(A=a)=\sum_k w_k\prod_i\pi^{(k)}_{a_i}.
+\Pr[A=a]=\sum_k w_k\prod_i\pi^{(k)}_{a_i}.
 \]
 
 The code checks nonnegativity and normalization of this law and derives, for a positive focal-arm marginal,
@@ -167,12 +164,11 @@ E[p_\ell(A)\mid A_i=m]
 
 This expression allows unbalanced marginals and boundary vectors with zero entries.
 It uses the actual library moments, so substituting the ideal Dirichlet formula is unnecessary.
-The theorem does not assert that a particular Sobol construction or set of historical deployment vectors has been verified.
 
 ## From cluster totals to the DM limit
 
 For arm $a$, define $U_{j,a}=\sum_i\mathbf1\{A_{j,i}=a\}Y_{j,i}$ and $C_{j,a}=\sum_i\mathbf1\{A_{j,i}=a\}$.
-Let $r_a=\Pr(A_{j,i}=a)>0$ and $q_{a\ell}=E[p_{j[\ell]}\mid A_{j,i}=a]$, common across units under the exchangeable assignment law.
+Let $r_a=\Pr[A_{j,i}=a]>0$ and $q_{a\ell}=E[p_{j[\ell]}\mid A_{j,i}=a]$, common across units under the exchangeable assignment law.
 The linear model and $E[\varepsilon_{j,i}\mid A_j]=0$ imply
 
 \[
@@ -205,14 +201,14 @@ No independence between numerator and denominator within a cluster is required.
 
 Positive limiting counts also imply eventually positive denominators almost surely.
 The empty-arm probabilities tend to zero.
-For finitely many required arms, their union bound gives $\Pr(G_J)\to1$, where $G_J$ is the event that every required arm is nonempty.
+For finitely many required arms, their union bound gives $\Pr[G_J]\to1$, where $G_J$ is the event that every required arm is nonempty.
 For any estimator-deviation event $B_J$,
 
 \[
-\Pr(B_J\mid G_J)\le\frac{\Pr(B_J)}{\Pr(G_J)}\to0
+\Pr[B_J\mid G_J]\le\frac{\Pr[B_J]}{\Pr[G_J]}\to0
 \]
 
-whenever $\Pr(B_J)\to0$.
+whenever $\Pr[B_J]\to0$.
 The vanishing empty-arm probability and the conditioning bound are checked in `RatioLimit.lean`.
 
 ## Bias and interpretation

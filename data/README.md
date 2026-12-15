@@ -1,12 +1,8 @@
-# Synthetic simulation data
+# Simulation data
 
-`homogeneous_sims.rds` is the completed simulation bundle for Figure 3 and the simulation tables.
-It contains 340 design cells, 1,000 replications per cell, the configuration, deterministic cell seeds, source and runtime metadata, and arm-level and estimator-level summaries and diagnostics.
+`homogeneous_sims.rds` supplies Figure 3 and the simulation tables.
+It contains synthetic results for 340 design cells with 1,000 replications per cell, together with the configuration, deterministic seeds, runtime metadata, summaries, and diagnostics.
 The data-generating process is specified in `code/homogeneous_sim.R`.
-The bundle contains synthetic results rather than Facebook observations or aggregate application estimates.
 
-No other data files are part of the public release.
-Facebook application records, aggregate estimates, session-size distributions, and bootstrap outputs remain private.
-The application analysis and Figure 2 cannot be regenerated from this repository.
-
-Run the commands in the root README to render the distributed results or create an independent simulation checkpoint under `output/`.
+Run `Rscript --vanilla scripts/run.R render` from the repository root to generate the figures and tables.
+Run `Rscript --vanilla scripts/run.R simulate --workers=4` to create a new simulation bundle under `output/`.

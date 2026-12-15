@@ -1,8 +1,6 @@
-# Generated replication outputs
+# Generated outputs
 
-The public runner writes the illustrative assignment-regime figure and simulation figures into `figures/` and the two simulation tables into `tables/`.
-These directories are retained for compatibility with the manuscript's simulation scripts.
-Generated files are ignored by Git.
-
-The manuscript, application figures, Facebook-derived inputs, submission archives, and private review materials are not included in this public repository.
-See the root README for the complete replication commands.
+Run `Rscript --vanilla scripts/run.R render` from the repository root.
+The command writes Figures 1 and 3 into `figures/` and the two simulation tables into `tables/`.
+Run `python3 scripts/check_outputs.py` to check the outputs.
+See the root README for setup and simulation commands.

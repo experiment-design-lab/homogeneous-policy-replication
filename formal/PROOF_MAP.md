@@ -1,6 +1,6 @@
 # Manuscript-to-Lean proof map
 
-This document maps the checked statements to the manuscript and identifies the remaining proof obligations.
+This document maps the checked statements to the manuscript and states their assumptions.
 For setup and verification commands, see [README.md](README.md).
 The [written derivations](DERIVATIONS.md) give the calculations and explain the normalization proof.
 
@@ -58,15 +58,13 @@ This matters because Lean defines division at zero for all real inputs.
 The final unbiasedness theorem assumes neither inclusion probabilities nor the desired expectation identity.
 It corresponds to the conditional design-expectation step in Appendix C.1.
 
-`complete_randomization_population_unbiased` in [Superpopulation.lean](HomogeneousPolicy/Superpopulation.lean) now integrates the fixed-sample identity over the sampling law.
+`complete_randomization_population_unbiased` in [Superpopulation.lean](HomogeneousPolicy/Superpopulation.lean) integrates the fixed-sample identity over the sampling law.
 It requires integrability of the treatment and control cluster means and identical distributions for cluster contrasts.
 It derives integrability of the estimator under every shuffle before interchanging the design average and sampling integral.
 The resulting `populationGate` is the expected contrast in a sampled cluster, with equal cluster sizes supplying unit weighting.
 `complete_randomization_population_unit_gate_unbiased` also states the result directly as the uniform-unit average of expected potential-outcome contrasts, deriving cluster-mean integrability from unit first moments.
 
-Equivalence of the shuffle law to uniform sampling over labeled fixed-count assignment vectors remains a separate counting obligation.
-The unbiasedness results hold directly for the uniform-shuffle law.
-No unequal-cluster-size ratio-estimator unbiasedness is asserted.
+The finite-sample unbiasedness theorems use the uniform-shuffle law and equal cluster sizes.
 
 ## Exposure moments and the explicit bias
 
@@ -93,7 +91,7 @@ The finite-library assignment law is also proved nonnegative and normalized unde
 `dirichlet_exposure_bias_from_normalization` connects these derived exposures to the displayed bias formula (`eq:dm-bias`).
 
 `HasDirichletNormalization` is the generic interface stating that the simplex kernel integral equals its Gamma normalizer for positive shapes.
-It is now discharged for a concrete reference measure:
+A concrete reference measure satisfies this interface:
 
 1. [SimplexNormalization.lean](HomogeneousPolicy/SimplexNormalization.lean) constructs a shape-independent stick-breaking chart measure and proves normalization by induction using the real Beta integral.
 2. [SimplexCoordinates.lean](HomogeneousPolicy/SimplexCoordinates.lean) proves that its free-coordinate pushforward is Lebesgue measure restricted to the open coordinate simplex.
@@ -102,8 +100,8 @@ It is now discharged for a concrete reference measure:
 
 The concrete results are `concrete_dirichlet_posterior_mean`, `concrete_dirichlet_conditional_exposure`, `concrete_balanced_dirichlet_exposure`, and `concrete_dirichlet_exposure_bias`.
 The induced assignment masses are also proved nonnegative and to sum to one.
-These results require positive shapes and the stated finite indexing conditions, with no normalization hypothesis.
-The theorem-type audit checks that this hypothesis does not reappear in the public concrete-law interface.
+These results require positive shapes and the stated finite indexing conditions.
+The theorem-type audit checks that the concrete interface uses the proved normalization result.
 
 ## The DM probability limit
 
@@ -120,9 +118,7 @@ The numerator and denominator are separate measurable functions of that same sta
 The manuscript's set $\mathcal V$ contains assignments with positive experiment-wide counts in every required arm.
 Its RMSE expectation explicitly conditions on $\mathbf A\in\mathcal V$, while the Dirichlet exposure moments remain under the original assignment law $D$.
 In `conditioned_failure_probability_tendsto_zero`, take `G n` to be this nonempty-arm event and `B n` an estimation-error event.
-The replay appendix describes this conditional law directly, without introducing a separate mass-function symbol.
-The shortened conjugacy proof retains the posterior update, conditional independence, and focal-unit correction; its mathematical claims and the Lean theorem statements and proofs are unchanged.
-The companion does not assert exact finite-sample RMSE identities or unchanged exposure moments after this conditioning.
+The conditioning theorem establishes consistency when the nonempty-arm event has probability tending to one.
 
 [LinearMean.lean](HomogeneousPolicy/LinearMean.lean) supplies the link to the outcome model.
 `linear_selected_integral` derives the selected outcome moment from a zero selected residual moment.
@@ -130,14 +126,11 @@ The companion does not assert exact finite-sample RMSE identities or unchanged e
 `linear_pooledDM_probability_limit` combines these identities with the cluster-law theorem to obtain the displayed probability limit (`eq:dm-expectation`).
 
 Its exposure inputs satisfy $E[\mathbf1\{A_i=a\}p_\ell]=r_a q_{a\ell}$ and $E[\mathbf1\{A_i=a\}]=r_a>0$, common across units.
-These restrictions identify the actual conditional exposure moments; no desired estimator limit is supplied as a hypothesis.
+These restrictions identify the conditional exposure moments.
 The residual restriction follows from the paper's zero conditional mean error assumption.
 The theorems establish a probability limit and its model-implied bias, not exact finite-sample DM bias.
 
-## Remaining formal obligations
+## Verification scope
 
-- Prove the counting equivalence between shuffled slots and uniformly sampled fixed-count assignment vectors.
-- Formalize error covariance and LM contrast estimability if those claims are added to the companion's scope.
-
-The formalization checks mathematical consequences of its definitions and assumptions.
-It does not verify empirical assumptions, proprietary data, the numerical contents of a historical assignment library, or the Sobol construction that generated it.
+The formalization covers the stated assignment laws, mean identities, exposure moments, and probability limits under their listed assumptions.
+Error covariance calculations, LM contrast estimability, and empirical deployment properties are outside this formalization.

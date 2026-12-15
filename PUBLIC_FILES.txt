@@ -3,7 +3,6 @@
 PUBLIC_FILES.txt
 README.md
 checks/expected-tables.json
-checks/replication.json
 code/homogeneous_sim.R
 code/render_homogeneous_outputs.R
 code/target_rho.R
@@ -28,7 +27,6 @@ formal/HomogeneousPolicy/SimplexNormalization.lean
 formal/HomogeneousPolicy/Superpopulation.lean
 formal/PROOF_MAP.md
 formal/README.md
-formal/checks/environment.json
 formal/checks/verification.json
 formal/lake-manifest.json
 formal/lakefile.toml

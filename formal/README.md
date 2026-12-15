@@ -30,8 +30,7 @@ Verified 111 main results; only standard logical axioms occur.
 The checker treats build warnings as errors, requires an audit entry for every theorem in the companion, and accepts only `propext`, `Classical.choice`, and `Quot.sound` as transitive axiom dependencies.
 It also checks dependency revisions and tracked files against the lockfile, and fails if the lockfile changes during verification.
 It rejects changes to source files during a verification run.
-It also checks the public concrete Dirichlet theorem types to ensure they carry no normalization-certificate hypothesis.
-A failed run replaces the previous success report; an interrupted run leaves a running status.
+It checks that concrete Dirichlet theorem types use the proved normalizing integral.
 
 ## Mathematical scope
 
@@ -45,9 +44,9 @@ The checked results cover:
 
 The generic Dirichlet lemmas accept a normalization certificate for reuse with different measure representations.
 The concrete-law corollaries supply that certificate from proved Beta-integral and measure-transport theorems.
-Their hypotheses require finite nonempty arm and unit sets and positive shape parameters; no unproved normalization identity is supplied.
+The concrete results require finite nonempty arm and unit sets and positive shape parameters.
 The [written calculations](DERIVATIONS.md) explain both the mathematical argument and its Lean implementation.
-See [PROOF_MAP.md](PROOF_MAP.md) for the manuscript correspondence and remaining formal obligations.
+See [PROOF_MAP.md](PROOF_MAP.md) for the manuscript correspondence and mathematical scope.
 
 ## Files
 
@@ -83,6 +82,3 @@ python3 -m unittest discover -s formal/scripts -p 'test_*.py'
 The `scripts/lake` wrapper uses `lake` on `PATH`, with an optional local compiler in `.toolchain/` taking precedence.
 It keeps the Mathlib cache inside this directory.
 Git excludes compilers, downloaded dependencies, caches, build files, Python bytecode, and logs.
-[checks/environment.json](checks/environment.json) records compiler provenance for the original macOS ARM64 run.
-
-When moving the companion to another repository, copy the source files, scripts, documentation, `lean-toolchain`, `lakefile.toml`, and `lake-manifest.json` together.

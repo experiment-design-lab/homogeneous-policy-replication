@@ -14,7 +14,6 @@
 !/scripts/
 /checks/*
 !/checks/expected-tables.json
-!/checks/replication.json
 /code/*
 !/code/homogeneous_sim.R
 !/code/render_homogeneous_outputs.R
@@ -60,7 +59,6 @@
 !/formal/HomogeneousPolicy/SimplexNormalization.lean
 !/formal/HomogeneousPolicy/Superpopulation.lean
 /formal/checks/*
-!/formal/checks/environment.json
 !/formal/checks/verification.json
 /formal/scripts/*
 !/formal/scripts/check.py
