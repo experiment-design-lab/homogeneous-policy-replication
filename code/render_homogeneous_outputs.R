@@ -62,7 +62,7 @@ engine_md5 <- unname(tools::md5sum("homogeneous_sim.R"))
 # Require an exact match to the supported simulation-source and bundle hashes.
 supported_source_pair <-
   identical(bundle$source$md5, "e1941c571b596dd9d3b762e5f9ba808e") &&
-  identical(engine_md5, "08f682f8aada1b11d1a0f5d48d354fad")
+  identical(engine_md5, "77e0c13ec515d8d94ba861746d5a355d")
 if (!identical(bundle$source$md5, engine_md5) && !supported_source_pair) {
   stop(
     "The saved bundle does not match code/homogeneous_sim.R; do not render mixed-provenance outputs.",
@@ -210,7 +210,7 @@ render_xtable(
   label = "table:homogeneous_sims",
   header_commands = c(
     "&&&&&\\multicolumn{2}{c}{Mean absolute arm bias} & \\multicolumn{2}{c}{Mean arm RMSE} & \\multicolumn{2}{c}{Mean arm estimated SE} & \\multicolumn{2}{c}{Mean arm coverage} & \\\\\n",
-    "$\\rho_u$ & $c$ & $\\rho_T$ & $\\Psi(1,0)$ & $\\Psi(2,0)$ & LM & DM & LM & DM & LM & DM & LM & DM & Initial valid rate \\\\\n"
+    "$\\rho_u$ & $c$ & $\\rho_T$ & $\\Psi_1^{\\mathrm{GATE}}$ & $\\Psi_2^{\\mathrm{GATE}}$ & LM & DM & LM & DM & LM & DM & LM & DM & Initial valid rate \\\\\n"
   ),
   path = "../paper/tables/homogeneous_sim_results.tex",
   alignment = "rrrrrrrrrrrrrr",
@@ -279,7 +279,7 @@ render_xtable(
   label = "table:homogeneous_sims_summary",
   header_commands = c(
     "&&&&\\multicolumn{2}{c}{Grid-minimizing $\\rho_T(\\bar \\alpha)$} &\\multicolumn{2}{c}{Mean absolute arm bias} & \\multicolumn{2}{c}{Mean arm RMSE} & \\multicolumn{2}{c}{Mean arm estimated SE} & \\multicolumn{2}{c}{Mean arm coverage} \\\\\n",
-    "$\\rho_u$ & $c$ & $\\Psi(1,0)$ & $\\Psi(2,0)$ & LM & DM & LM & DM & LM & DM & LM & DM & LM & DM \\\\\n"
+    "$\\rho_u$ & $c$ & $\\Psi_1^{\\mathrm{GATE}}$ & $\\Psi_2^{\\mathrm{GATE}}$ & LM & DM & LM & DM & LM & DM & LM & DM & LM & DM \\\\\n"
   ),
   path = "../paper/tables/homogeneous_sim_results_summary.tex",
   alignment = "rrrrrrrrrrrrrr",

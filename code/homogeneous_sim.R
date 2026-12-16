@@ -1040,7 +1040,7 @@ render_publication_outputs <- function() {
     label = "table:homogeneous_sims",
     header_commands = c(
       "&&&&&\\multicolumn{2}{c}{Mean absolute arm bias} & \\multicolumn{2}{c}{Mean arm RMSE} & \\multicolumn{2}{c}{Mean arm estimated SE} & \\multicolumn{2}{c}{Mean arm coverage} && \\\\\n",
-      "$\\rho_u$ & $c$ & $\\rho_T$ & $\\Psi(1,0)$ & $\\Psi(2,0)$ & LM+FB & DM & LM+FB & DM & LM+FB & DM & LM+FB & DM & $\\widehat{\\Pr}(\\mathcal V_D)$ & LM fallback \\\\\n"
+      "$\\rho_u$ & $c$ & $\\rho_T$ & $\\Psi_1^{\\mathrm{GATE}}$ & $\\Psi_2^{\\mathrm{GATE}}$ & LM+FB & DM & LM+FB & DM & LM+FB & DM & LM+FB & DM & $\\widehat{\\Pr}(\\mathcal V_D)$ & LM fallback \\\\\n"
     ),
     path = file.path(table_dir, "homogeneous_sim_results.tex"),
     alignment = "rrrrrrrrrrrrrrr",
@@ -1099,7 +1099,7 @@ render_publication_outputs <- function() {
     label = "table:homogeneous_sims_summary",
     header_commands = c(
       "&&&&\\multicolumn{2}{c}{Optimal $\\rho_T(\\bar \\alpha)$} &\\multicolumn{2}{c}{Mean absolute arm bias} & \\multicolumn{2}{c}{Mean arm RMSE} & \\multicolumn{2}{c}{Mean arm estimated SE} & \\multicolumn{2}{c}{Mean arm coverage} \\\\\n",
-      "$\\rho_u$ & $c$ & $\\Psi(1,0)$ & $\\Psi(2,0)$ & LM+FB & DM & LM+FB & DM & LM+FB & DM & LM+FB & DM & LM+FB & DM \\\\\n"
+      "$\\rho_u$ & $c$ & $\\Psi_1^{\\mathrm{GATE}}$ & $\\Psi_2^{\\mathrm{GATE}}$ & LM+FB & DM & LM+FB & DM & LM+FB & DM & LM+FB & DM & LM+FB & DM \\\\\n"
     ),
     path = file.path(table_dir, "homogeneous_sim_results_summary.tex"),
     alignment = "rrrrrrrrrrrrrr",
