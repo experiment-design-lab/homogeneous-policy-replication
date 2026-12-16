@@ -101,7 +101,6 @@ A concrete reference measure satisfies this interface:
 The concrete results are `concrete_dirichlet_posterior_mean`, `concrete_dirichlet_conditional_exposure`, `concrete_balanced_dirichlet_exposure`, and `concrete_dirichlet_exposure_bias`.
 The induced assignment masses are also proved nonnegative and to sum to one.
 These results require positive shapes and the stated finite indexing conditions.
-The theorem-type audit checks that the concrete interface uses the proved normalization result.
 
 ## The DM probability limit
 

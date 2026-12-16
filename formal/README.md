@@ -1,11 +1,11 @@
 # Lean companion
 
 Machine-checked proofs for part of “Designing Multi-Arm Experiments for Global Average Treatment Effects under Partial Interference.”
-This companion runs independently of the R code, manuscript, and application data.
+This companion runs independently of the R simulations.
 
-## Reproduce the checks
+## Build the proofs
 
-Install Git, Bash, Python 3.9 or newer, and [Lean/Elan](https://lean-lang.org/install/).
+Install Git, Bash, and [Lean/Elan](https://lean-lang.org/install/).
 Elan selects the compiler pinned in `lean-toolchain`.
 The first setup needs internet access and several gigabytes of disk space.
 
@@ -13,24 +13,15 @@ From the repository root:
 
 ```sh
 bash formal/scripts/setup
-python3 formal/scripts/check.py
+bash formal/scripts/lake build
 ```
 
-From inside `formal/`, use `bash scripts/setup` and `python3 scripts/check.py`.
+From inside `formal/`, use `bash scripts/setup` and `bash scripts/lake build`.
 Lean and Mathlib are pinned to `v4.36.0`, and `lake-manifest.json` locks every dependency commit.
 Setup uses those commits without updating the lockfile.
 
-A successful run exits with status zero and prints:
-
-```text
-Verified 111 main results; only standard logical axioms occur.
-```
-
-[checks/verification.json](checks/verification.json) records the compiler version, dependency revisions, axiom audit, and source hashes.
-The checker treats build warnings as errors, requires an audit entry for every theorem in the companion, and accepts only `propext`, `Classical.choice`, and `Quot.sound` as transitive axiom dependencies.
-It also checks dependency revisions and tracked files against the lockfile, and fails if the lockfile changes during verification.
-It rejects changes to source files during a verification run.
-It checks that concrete Dirichlet theorem types use the proved normalizing integral.
+A successful build type-checks all 111 theorems.
+The project treats Lean warnings as errors.
 
 ## Mathematical scope
 
@@ -64,21 +55,3 @@ See [PROOF_MAP.md](PROOF_MAP.md) for the manuscript correspondence and mathemati
 | [ConcreteDirichlet.lean](HomogeneousPolicy/ConcreteDirichlet.lean) | Concrete assignment-law, posterior, exposure, and bias results with normalization discharged. |
 | [RatioLimit.lean](HomogeneousPolicy/RatioLimit.lean) | Strong laws, convergence in probability, empty arms, and conditioning. |
 | [LinearMean.lean](HomogeneousPolicy/LinearMean.lean) | Selected residual restrictions, expected arm totals, and the linear-model DM limit. |
-| [AxiomAudit.lean](HomogeneousPolicy/AxiomAudit.lean) | Transitive axiom dependencies of all 111 theorems. |
-| [NormalizationAudit.lean](HomogeneousPolicy/NormalizationAudit.lean) | Checks the concrete Dirichlet theorem types for normalization hypotheses. |
-| [scripts/check.py](scripts/check.py) | Build, dependency checks, audit, and verification report. |
-| [scripts/test_check.py](scripts/test_check.py) | Tests of audit parsing and failure reporting. |
-| [scripts/test_moments.py](scripts/test_moments.py) | Exact rational enumeration checks for Dirichlet and finite-library formulas. |
-
-## Development
-
-To run the build alone and the Python regression and enumeration tests, respectively, use:
-
-```sh
-bash formal/scripts/lake build
-python3 -m unittest discover -s formal/scripts -p 'test_*.py'
-```
-
-The `scripts/lake` wrapper uses `lake` on `PATH`, with an optional local compiler in `.toolchain/` taking precedence.
-It keeps the Mathlib cache inside this directory.
-Git excludes compilers, downloaded dependencies, caches, build files, Python bytecode, and logs.

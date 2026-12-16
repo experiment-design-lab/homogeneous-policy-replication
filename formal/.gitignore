@@ -1,7 +1,6 @@
 /.lake/
 /.toolchain/
 /.cache/
-/checks/*.log
-/checks/verification.json.tmp
+*.log
 __pycache__/
 *.pyc

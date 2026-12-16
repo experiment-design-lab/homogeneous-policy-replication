@@ -230,6 +230,3 @@ It is not an exact expectation of the finite-sample DM ratio.
 At $N=1$ the exposure is determined by the focal arm and the displayed bias is zero.
 With all exposure slopes zero, it is also zero.
 The cluster-uniform limit as $\alpha\downarrow0$ is a boundary limit; the Dirichlet density calculations themselves require $\alpha>0$.
-
-The exact enumeration tests cover $N\in\{1,2,4\}$, three positive Dirichlet concentrations, all labeled focal units and arm pairs, and a nonuniform finite library containing a boundary vector.
-They compare the closed forms with rational sums over assignments and distinguish ratios of expectations from expectations of ratios.
