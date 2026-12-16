@@ -1,33 +1,34 @@
 # Manuscript-to-Lean proof map
 
-This document maps the checked statements to the manuscript and states their assumptions.
-For setup and verification commands, see [README.md](README.md).
-The [written derivations](DERIVATIONS.md) give the calculations and explain the normalization proof.
+The companion covers Proposition 1, the conditional moments in Proposition 2, and the probability limit and bias in Section 5.3.
+See the [build instructions](README.md) to run the proofs and the [derivations](DERIVATIONS.md) for the calculations in the paper's notation.
 
-## Notation and assumptions
+## Notation
 
-| Manuscript | Lean representation |
+| Paper | Lean |
 |---|---|
-| Clusters $j=1,\ldots,J$ | Finite type `C`, for example `Fin J`. |
-| Units $i=1,\ldots,N$ in each cluster | Common finite type `U`, for example `Fin N`. |
-| Arms $0,\ldots,M$ | Type `Arm`, for example `Fin (M + 1)`; control is an explicit parameter. |
-| Within-cluster assignment | `U → Arm`. |
-| Full assignment | `Assignment C U Arm`, or `C → U → Arm`. |
-| Local potential outcomes | `PotentialOutcomes C U Arm`, or `C → U → (U → Arm) → ℝ`. |
-| Observed outcomes | `observedOutcome`; `uniformObserved` under cluster-uniform assignment. |
-| Uniform-policy cluster mean | `clusterMean`. |
-| Sample GATE | `pooledGate`, equal to `sampleGate` under equal cluster sizes. |
-| Pooled difference-in-means estimator | `unitDM`. |
-| Design expectation | `average` over the finite permutation type. |
+| Clusters $j=1,\ldots,J$ and units $i=1,\ldots,N$ | `C` and `U` are finite types with $J$ and $N$ elements. |
+| Arms $0,\ldots,M$ | `Arm` includes control, while `I` indexes the $M$ noncontrol arms in the bias calculation. |
+| Assignment $\mathbf A$ and cluster assignment $\mathbf A_j$ | `Assignment C U Arm` is `C → U → Arm`, with `A j i` giving $A_{j,i}$. |
+| $Y_{j,i}(\mathbf A_j)$ | `observedOutcome` evaluates the local `PotentialOutcomes` schedule at the realized assignment. |
+| Uniform policy $\bar{\mathbf m}_j$ | `uniformPotential` evaluates the schedule at `fun _ => m`. |
+| $J_a$ in Appendix C.1 | `armCount template a` counts clusters assigned to arm $a$. |
+| $N_{j,a}$ and $U_{j,a}$ in Appendix C.3 | `countTotal` counts units assigned to $a$ in cluster $j$ and `outcomeTotal` sums their observed outcomes. |
+| $p_{j[\ell]}(\mathbf A_j)$ | `realizedShare` counts the focal unit in the share for its assigned arm and divides by $N_j$. |
+| $q_{a\ell}=E[p_{j[\ell]}(\mathbf A_j)\mid A_{j,i}=a]$ | `conditionalExposure` computes the conditional share from assignment probabilities. |
 
-The local assignment input encodes partial interference as a model restriction.
-`partial_interference` checks its consequence for observed outcomes by substitution.
-The common unit type `U` imposes equal cluster sizes.
-The sample GATE conditions on the potential-outcome schedule; it is distinct from the paper's population GATE.
+In [Basic.lean](HomogeneousPolicy/Basic.lean), partial interference is built into the domain of the potential outcomes.
+`partial_interference` gives Equation (1) when two assignments agree in cluster $j$.
+A common unit type imposes equal sizes across clusters, while a calculation for a single cluster can use any $N_j>0$.
 
-## Proposition 1: conditional finite-sample result
+## Proposition 1 and Appendix C.1
 
-[CompleteRandomization.lean](HomogeneousPolicy/CompleteRandomization.lean) proves:
+Lean represents the difference-in-means estimator in (4) in two ways.
+For cluster-uniform assignment, `unitDM` uses one arm per cluster, so `T j` is the common value of $A_{j,i}$ for every $i$.
+For assignments that vary within a cluster, `pooledDM` uses the two ratios of observed totals described below.
+
+[CompleteRandomization.lean](HomogeneousPolicy/CompleteRandomization.lean) assigns clusters by uniformly permuting a template with fixed arm counts.
+For a fixed sample of potential outcomes, `complete_randomization_unitDM_unbiased_pooled` proves Equation (S2).
 
 ```lean
 average (fun σ : Equiv.Perm C =>
@@ -35,101 +36,75 @@ average (fun σ : Equiv.Perm C =>
     = pooledGate Y m control
 ```
 
-The theorem `complete_randomization_unitDM_unbiased_pooled` requires finite nonempty cluster and unit types, decidable equality for clusters and arms, and positive template counts for the selected treatment and control arms.
-The potential-outcome schedule `Y` is arbitrary and fixed.
-The assignment law is uniform over permutations of a fixed allocation template, with `shuffled template σ j = template (σ j)`.
-Cluster assignments under this law are dependent.
-
-The proof uses the following results:
-
-| Result | Role |
+| Result | Role in the proof |
 |---|---|
-| `sampleGate_eq_pooledGate` | Equates cluster and unit weighting for equal cluster sizes. |
-| `selected_observation` | Applies consistency within the selected arm. |
-| `unitArmMean_eq_clusterArmMean` | Rewrites the pooled estimator as a cluster-average ratio. |
-| `average_perm_apply` | Derives the uniform-permutation marginal using a swap bijection. |
-| `shuffled_armCount` | Establishes fixed arm counts under every shuffle. |
-| `shuffled_marginal` | Derives each cluster's inclusion probability $J_a/J$. |
-| `complete_randomization_armMean_unbiased` | Combines fixed denominators and inclusion probabilities. |
-| `complete_randomization_unitDM_unbiased_pooled` | Gives unbiasedness for the unit-weighted sample GATE. |
+| `selected_observation` | Uses consistency to write the selected outcome as the uniform-policy potential outcome. |
+| `unitArmMean_eq_clusterArmMean` | Writes each pooled unit mean as an average of cluster means for equal cluster sizes. |
+| `shuffled_armCount` and `shuffled_unit_denominator_pos` | Fix the counts and establish positive denominators $NJ_m$ and $NJ_0$ when $J_m,J_0>0$. |
+| `average_perm_apply` and `shuffled_marginal` | Derive each cluster's probability $J_a/J$ of receiving arm $a$. |
+| `complete_randomization_armMean_unbiased` | Takes the design expectation of each arm mean. |
+| `sampleGate_eq_pooledGate` | Equates the average of cluster contrasts to the unit average in (S2). |
 
-Separately, `shuffled_unit_denominator_pos` proves that the pooled unit denominator is positive under the theorem's assumptions.
-This matters because Lean defines division at zero for all real inputs.
-The final unbiasedness theorem assumes neither inclusion probabilities nor the desired expectation identity.
-It corresponds to the conditional design-expectation step in Appendix C.1.
+The shuffle is independent of the sampled potential outcomes.
+Each labeled assignment with the specified counts corresponds to $\prod_a J_a!$ permutations of the slots.
+This counting observation explains the equivalence to complete cluster randomization.
+The Lean proof works directly with the shuffle.
 
-`complete_randomization_population_unbiased` in [Superpopulation.lean](HomogeneousPolicy/Superpopulation.lean) integrates the fixed-sample identity over the sampling law.
-It requires integrability of the treatment and control cluster means and identical distributions for cluster contrasts.
-It derives integrability of the estimator under every shuffle before interchanging the design average and sampling integral.
-The resulting `populationGate` is the expected contrast in a sampled cluster, with equal cluster sizes supplying unit weighting.
-`complete_randomization_population_unit_gate_unbiased` also states the result directly as the uniform-unit average of expected potential-outcome contrasts, deriving cluster-mean integrability from unit first moments.
+[Superpopulation.lean](HomogeneousPolicy/Superpopulation.lean) takes the expectation over cluster sampling.
+`complete_randomization_population_unbiased` assumes integrable cluster means under both uniform policies and identically distributed cluster contrasts.
+The paper's i.i.d. cluster sampling gives the common distribution.
+`complete_randomization_population_unit_gate_unbiased` assumes finite first moments for the unit potential outcomes under both policies and gives the unit-weighted population GATE in Equation (3).
 
-The finite-sample unbiasedness theorems use the uniform-shuffle law and equal cluster sizes.
+## Proposition 2 and Appendix C.2
 
-## Exposure moments and the explicit bias
+[ExposureMoments.lean](HomogeneousPolicy/ExposureMoments.lean) derives arm probabilities and distinct-unit joint probabilities from independent categorical draws conditional on $\Pi_j$.
+`conditionalExposure_from_pair_masses` separates the focal unit's contribution from those of the other $N_j-1$ units.
+`mixture_conditional_exposure` gives the result for a general mixing law.
+For the finite library in Section 5.1, `library_conditional_exposure` uses the library vectors and their deployment probabilities, with a positive marginal probability for the focal arm.
 
-[BiasAlgebra.lean](HomogeneousPolicy/BiasAlgebra.lean) proves three identities:
+[DirichletMoments.lean](HomogeneousPolicy/DirichletMoments.lean) derives the posterior mean by updating the density and taking the ratio of normalizing integrals.
+The generic lemmas use `HasDirichletNormalization`.
+[SimplexNormalization.lean](HomogeneousPolicy/SimplexNormalization.lean) proves the integral by successive Beta integrations.
+[SimplexCoordinates.lean](HomogeneousPolicy/SimplexCoordinates.lean) identifies the reference measure with Lebesgue measure on the open coordinate simplex.
 
-1. `intercepts_cancel` subtracts the model-implied GATE from the exposure-mean contrast and cancels the arm intercepts.
-2. `momentBias_from_balanced_moments` substitutes the supplied balanced moment functions and factors the sums.
-3. `balanced_bias_formula` substitutes $h=1/N+(N-1)\rho_T/N$ and $w=1/(M+1)$ to obtain the displayed bias formula (`eq:dm-bias`).
+[ConcreteDirichlet.lean](HomogeneousPolicy/ConcreteDirichlet.lean) supplies this proof for any finite nonempty arm set.
+The assignment probabilities are nonnegative and sum to one.
+The following results require positive shapes and carry no normalization assumption.
 
-The finite type `I` indexes the non-control arms, so `Fintype.card I + 1` is the total number of arms.
-The selected treatment's exposure slopes and the control exposure slopes are separate inputs.
-The algebraic theorem requires $N>0$; it does not require probability bounds on $\rho_T$ because it asserts an identity in real numbers.
-
-[ExposureMoments.lean](HomogeneousPolicy/ExposureMoments.lean) derives the arm marginals and distinct-unit joint masses from product categorical assignment masses.
-`conditionalExposure_from_pair_masses` separates the focal unit from the other units.
-`mixture_conditional_exposure` expresses the result using first and second moments of a general probability-vector mixing law.
-`library_conditional_exposure` specializes it to actual library vectors and deployment weights.
-The finite-library assignment law is also proved nonnegative and normalized under the usual probability-vector and weight conditions.
-
-[DirichletMoments.lean](HomogeneousPolicy/DirichletMoments.lean) defines the Dirichlet density kernel, its Gamma normalizer, and the induced finite assignment masses.
-`dirichletKernel_tilt` and `dirichletNormalizer_observation_ratio` derive the density update and normalizer ratio.
-`dirichlet_posterior_mean` then derives the conditional vector mean.
-`balanced_dirichlet_exposure_from_normalization` derives Proposition 2's balanced exposure formula, with assignment-density integrability proved from simplex bounds.
-`dirichlet_exposure_bias_from_normalization` connects these derived exposures to the displayed bias formula (`eq:dm-bias`).
-
-`HasDirichletNormalization` is the generic interface stating that the simplex kernel integral equals its Gamma normalizer for positive shapes.
-A concrete reference measure satisfies this interface:
-
-1. [SimplexNormalization.lean](HomogeneousPolicy/SimplexNormalization.lean) constructs a shape-independent stick-breaking chart measure and proves normalization by induction using the real Beta integral.
-2. [SimplexCoordinates.lean](HomogeneousPolicy/SimplexCoordinates.lean) proves that its free-coordinate pushforward is Lebesgue measure restricted to the open coordinate simplex.
-3. `coordinateSimplex_dirichlet_integral` gives the normalizing integral directly in the paper's coordinates.
-4. [ConcreteDirichlet.lean](HomogeneousPolicy/ConcreteDirichlet.lean) reindexes the construction for any finite nonempty arm set and supplies the proved certificate to the moment lemmas.
-
-The concrete results are `concrete_dirichlet_posterior_mean`, `concrete_dirichlet_conditional_exposure`, `concrete_balanced_dirichlet_exposure`, and `concrete_dirichlet_exposure_bias`.
-The induced assignment masses are also proved nonnegative and to sum to one.
-These results require positive shapes and the stated finite indexing conditions.
-
-## The DM probability limit
-
-[RatioLimit.lean](HomogeneousPolicy/RatioLimit.lean) treats the cluster state as the sampling unit.
-The numerator and denominator are separate measurable functions of that same state.
-
-| Result | Role |
+| Result | Paper |
 |---|---|
-| `pooledArmRatio_strong_law` | Derives almost-sure ratio convergence from integrable totals, common cluster laws, pairwise cluster independence, and a positive mean count. |
-| `pooledDM_probability_limit` | Subtracts the arm limits and derives convergence in probability. |
-| `empty_arm_probability_tendsto_zero` | Shows that empty-arm probability vanishes. |
-| `conditioned_failure_probability_tendsto_zero` | Shows that conditioning on events with probability tending to one preserves consistency. |
+| `concrete_dirichlet_posterior_mean` | Equation (17) with all shapes set to $\bar\alpha$. |
+| `concrete_dirichlet_conditional_exposure` | Expected realized share for arbitrary positive shapes, including $\kappa w_a$ in (16). |
+| `concrete_balanced_dirichlet_exposure` | Equation (18) under the symmetric design in (14). |
+| `concrete_dirichlet_exposure_bias` | Equation (20) after substituting the balanced moments into the contrast in (19) and subtracting (11). |
 
-The manuscript's set $\mathcal V$ contains assignments with positive experiment-wide counts in every required arm.
-Its RMSE expectation explicitly conditions on $\mathbf A\in\mathcal V$, while the Dirichlet exposure moments remain under the original assignment law $D$.
-In `conditioned_failure_probability_tendsto_zero`, take `G n` to be this nonempty-arm event and `B n` an estimation-error event.
-The conditioning theorem establishes consistency when the nonempty-arm event has probability tending to one.
+## Section 5.3 and Appendix C.3
 
-[LinearMean.lean](HomogeneousPolicy/LinearMean.lean) supplies the link to the outcome model.
-`linear_selected_integral` derives the selected outcome moment from a zero selected residual moment.
-`linear_arm_total_ratio` sums over units and cancels the common positive arm marginal.
-`linear_pooledDM_probability_limit` combines these identities with the cluster-law theorem to obtain the displayed probability limit (`eq:dm-expectation`).
+[LinearMean.lean](HomogeneousPolicy/LinearMean.lean) uses Equation (10) with $c$ absorbed into $\delta$.
+For each arm, the inputs are a common positive marginal probability $r_a$, the moments $E[\mathbf{1}\{A_{j,i}=a\}p_{j[\ell]}(\mathbf A_j)]=r_a q_{a\ell}$, and $E[\mathbf{1}\{A_{j,i}=a\}\varepsilon_{j,i}]=0$.
+Within-cluster exchangeability of assignment and the paper's conditional mean assumption supply these restrictions.
+The assignment-moment and probability-limit proofs are separate.
 
-Its exposure inputs satisfy $E[\mathbf1\{A_i=a\}p_\ell]=r_a q_{a\ell}$ and $E[\mathbf1\{A_i=a\}]=r_a>0$, common across units.
-These restrictions identify the conditional exposure moments.
-The residual restriction follows from the paper's zero conditional mean error assumption.
-The theorems establish a probability limit and its model-implied bias, not exact finite-sample DM bias.
+| Result | Role in the proof |
+|---|---|
+| `linear_selected_integral` | Integrates the outcome multiplied by the arm indicator. |
+| `linear_arm_total_ratio` | Sums over units and cancels the factor $Nr_a$ in the ratio of expected totals. |
+| `pooledArmRatio_strong_law` | Establishes almost-sure convergence for each arm with integrable totals, pairwise independent and identically distributed cluster states, and a positive mean count. |
+| `linear_pooledDM_probability_limit` | Subtracts the control limit and gives convergence in probability to (19). |
+| `empty_arm_probability_tendsto_zero` | Shows that the probability of an empty arm vanishes for each arm. |
+| `conditioned_failure_probability_tendsto_zero` | Bounds the probability of an estimation error conditional on an event whose probability tends to one. |
 
-## Verification scope
+[RatioLimit.lean](HomogeneousPolicy/RatioLimit.lean) treats the cluster as the sampling unit and allows dependence between its outcome total and count.
+For the redraw rule in Appendix B, a finite union bound connects the last two results.
+The moments in (17)–(20) use the original assignment law $D$.
+Conditioning on $\mathbf A\in\mathcal V$ preserves the probability limit but can change finite-sample moments.
 
-The formalization covers the stated assignment laws, mean identities, exposure moments, and probability limits under their listed assumptions.
-Error covariance calculations, LM contrast estimability, and empirical deployment properties are outside this formalization.
+[BiasAlgebra.lean](HomogeneousPolicy/BiasAlgebra.lean) defines `linearGate` as $(\beta_m+\delta_{m,m})-\beta_0$ in (11).
+In the concrete bias theorem, `none` represents control and `some m` represents a noncontrol arm.
+`intercepts_cancel` removes the intercepts, and `balanced_bias_formula` factors the difference using $\rho_T(\bar\alpha)$ from (15).
+Equation (20) gives the probability-limit bias used to approximate finite-sample bias in Section 5.4.
+
+## Scope
+
+The [derivations](DERIVATIONS.md) show three steps outside the companion build, namely the correlation calculation, the two limits following (18), and the finite union bound.
+The EATE in (2), the covariance model, OLS estimability, unequal-size tuning, RMSE optimization, and the numerical simulations are outside the formalization.

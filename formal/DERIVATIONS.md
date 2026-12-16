@@ -1,232 +1,218 @@
 # Mathematical derivations
 
-This note records the arguments connecting the formal statements to Propositions 1 and 2 and the DM probability-limit calculation.
+These calculations follow Appendix C of the Supplementary Material.
+The [proof map](PROOF_MAP.md) identifies the corresponding Lean results and their assumptions.
 
-| Argument | Verification |
-|---|---|
-| Population unbiasedness under fixed-count cluster randomization | Checked in Lean under integrability and identical cluster-contrast laws. |
-| General categorical-mixture exposure moments | Checked from assignment masses, including the focal unit. |
-| Finite-library exposure moments | Checked for arbitrary vectors and deployment weights satisfying the probability-law conditions. |
-| Dirichlet normalization, posterior, and exposure moments | Checked for the concrete coordinate simplex reference measure. |
-| Linear mean model to the DM probability limit | Checked using cluster totals, zero selected residual moments, and the strong law. |
-| Dirichlet exposure moments to the displayed bias | Checked with the proved normalizing integral supplied. |
+## Proposition 1. Unbiasedness under complete cluster randomization
 
-## Population expectation
+Fix the sample $\mathcal S$ of potential outcomes.
+With equal cluster size $N$ and $J_a>0$ clusters assigned to arm $a\in\{0,m\}$, the denominator for that arm in Equation (4) is $NJ_a$.
+Under complete cluster randomization, $\Pr_D[A_{j,i}=a\mid\mathcal S]=J_a/J$.
+Taking the design expectation gives Equation (S2).
 
-For a fixed sample of potential outcomes, complete cluster randomization with fixed positive arm counts gives
+$$
+E_D[\widehat\Psi_m^{\mathrm{DM}}\mid\mathcal S]
+=\frac{1}{JN}\sum_{j=1}^J\sum_{i=1}^N
+\left\{Y_{j,i}(\bar{\mathbf m}_j)-Y_{j,i}(\bar{\mathbf 0}_j)\right\}.
+$$
 
-\[
-E_D[\widehat\Psi_m\mid\mathcal S]
-=\frac1J\sum_{j=1}^J\{\overline Y_j(m)-\overline Y_j(0)\}.
-\]
+Suppose the unit potential outcomes under both uniform policies have finite first moments.
+The clusters have the same distribution, so averaging over cluster sampling gives Equation (3) as the expectation of the estimator.
 
-Assume that the uniform-policy cluster means entering the estimator are integrable and that the cluster contrasts share a common distribution.
-Integrating each summand yields the population mean contrast, so
-
-\[
-E_{\mathcal S,D}[\widehat\Psi_m]
-=E_{\mathcal S}[\overline Y_{j_0}(m)-\overline Y_{j_0}(0)]
+$$
+E_{\mathcal S,D}[\widehat\Psi_m^{\mathrm{DM}}]
+=E_{j,i}\!\left[Y_{j,i}(\bar{\mathbf m}_j)-Y_{j,i}(\bar{\mathbf 0}_j)\right]
 =\Psi_m^{\mathrm{GATE}}.
-\]
+$$
 
-Equal cluster sizes make the cluster and unit weightings agree.
-Neither within-cluster independence nor independence among sampled clusters is needed for this expectation identity.
-The manuscript's i.i.d. cluster sampling assumption supplies the common cluster law.
-Randomization uses the same uniform shuffle law for every potential-outcome sample.
-Integrability permits interchanging the finite design average and the sampling integral.
-These steps are checked in `complete_randomization_population_unbiased`.
-`populationGate_eq_unit_average` and `complete_randomization_population_unit_gate_unbiased` additionally connect this target to the uniform-unit average of expected potential-outcome contrasts under integrable unit outcomes.
+Equal cluster sizes give every unit the same weight.
+This expectation calculation allows dependence among units in the same cluster.
 
+## Proposition 2. Conditional exposure moments
+
+Write $\alpha_a$ for the Dirichlet shape of arm $a$ and $\alpha_+=\sum_{a=0}^M\alpha_a$.
+In (14), $\alpha_a=\bar\alpha$ for every arm, so $\alpha_+=(M+1)\bar\alpha$.
+In (16), $\alpha_a=\kappa w_a$ and $\alpha_+=\kappa$.
+
+### Conditioning on the focal assignment
+
+For a probability vector $\pi$, let $k_\alpha(\pi)=\prod_{a=0}^M\pi[a]^{\alpha_a-1}$ and let $Z(\alpha)$ be its integral over the simplex.
+The likelihood of $A_{j,i}=m$ given $\Pi_j=\pi$ is $\pi[m]$.
+Writing $e_m$ for the vector with a one at $m$ and zeros elsewhere gives
+
+$$
+\pi[m]k_\alpha(\pi)=k_{\alpha+e_m}(\pi),
+\qquad
+\frac{Z(\alpha+e_m)}{Z(\alpha)}=\frac{\alpha_m}{\alpha_+}.
+$$
+
+The second identity follows from the normalizing integral below and the Gamma recurrence.
+Applying it to the updated shape vector gives
+
+$$
+E[\Pi_j[\ell]\mid A_{j,i}=m]
+=\frac{Z(\alpha+e_m+e_\ell)}{Z(\alpha+e_m)}
+=\frac{\alpha_\ell+\mathbf{1}\{\ell=m\}}{\alpha_++1}.
+$$
+
+For $r\ne i$, conditional independence given $\Pi_j$ makes this the probability that unit $r$ receives $\ell$ given that unit $i$ receives $m$.
+Unit $i$ itself contributes $\mathbf{1}\{\ell=m\}$ to the count in arm $\ell$.
+Thus
+
+$$
+E[p_{j[\ell]}(\mathbf A_j)\mid A_{j,i}=m]
+=\frac{\mathbf{1}\{\ell=m\}}{N_j}
++\frac{N_j-1}{N_j}
+\frac{\alpha_\ell+\mathbf{1}\{\ell=m\}}{\alpha_++1}.
+$$
+
+Setting every shape to $\bar\alpha$ gives (17) and (18).
+As $\bar\alpha\downarrow0$, the expected share tends to $\mathbf{1}\{\ell=m\}$.
+As $\bar\alpha\uparrow\infty$, each of the other units has limiting conditional probability $1/(M+1)$ of receiving $\ell$, giving $\mathbf{1}\{\ell=m\}/N_j+(N_j-1)/(N_j(M+1))$.
+
+### Within-cluster treatment correlation
+
+Let $w_m=\alpha_m/\alpha_+$, with $0<w_m<1$.
+For distinct units, the probability that both receive $m$ is $w_m(\alpha_m+1)/(\alpha_++1)$.
+Subtracting $w_m^2$ and dividing by the variance of either indicator gives
+
+$$
+\frac{w_m(\alpha_m+1)/(\alpha_++1)-w_m^2}{w_m(1-w_m)}
+=\frac{1}{\alpha_++1}.
+$$
+
+This gives $\rho_T(\bar\alpha)=1/((M+1)\bar\alpha+1)$ in (15) and $1/(\kappa+1)$ under (16).
+
+### Finite implementation library
+
+For the $K$ probability vectors in Section 5.1, write $\lambda_k$ for the probability of selecting $\pi^{(k)}$, with $\lambda_k\ge0$ and $\sum_{k=1}^K\lambda_k=1$.
+The probability of a particular labeled assignment is
+
+$$
+\Pr_D[\mathbf A_j=\mathbf a_j]
+=\sum_{k=1}^K\lambda_k\prod_{i=1}^{N_j}\pi^{(k)}[a_{j,i}].
+$$
+
+For a positive marginal probability of arm $m$, the same decomposition gives
+
+$$
+E[p_{j[\ell]}(\mathbf A_j)\mid A_{j,i}=m]
+=\frac{\mathbf{1}\{\ell=m\}}{N_j}
++\frac{N_j-1}{N_j}
+\frac{\sum_{k=1}^K\lambda_k\pi^{(k)}[m]\pi^{(k)}[\ell]}
+     {\sum_{k=1}^K\lambda_k\pi^{(k)}[m]}.
+$$
+
+This formula allows individual library vectors to have zero entries.
+Use these moments in (19) when tuning a finite-library design.
+
+## Section 5.3. Probability limit and bias of the difference-in-means estimator
+
+For a fixed two-stage design with common cluster size $N$, define the totals in Appendix C.3 by
+
+$$
+U_{j,a}=\sum_{i=1}^N Y_{j,i}\mathbf{1}\{A_{j,i}=a\},
+\qquad
+N_{j,a}=\sum_{i=1}^N\mathbf{1}\{A_{j,i}=a\}.
+$$
+
+Let $r_a=\Pr_D[A_{j,i}=a]>0$ and $q_{a\ell}=E[p_{j[\ell]}(\mathbf A_j)\mid A_{j,i}=a]$.
+Exchangeability of assignments within a cluster makes these quantities common across units.
+The conditional mean restriction $E[\varepsilon_{j,i}\mid\mathbf A_j]=0$ and the definition of $q_{a\ell}$ give
+
+$$
+E[\mathbf{1}\{A_{j,i}=a\}\varepsilon_{j,i}]=0,
+\qquad
+E[\mathbf{1}\{A_{j,i}=a\}p_{j[\ell]}(\mathbf A_j)]=r_a q_{a\ell}.
+$$
+
+With $c$ absorbed into $\delta$ in (10), summing over units gives
+
+$$
+E[U_{j,a}]=Nr_a\left(\beta_a+\sum_{\ell=1}^M\delta_{a,\ell}q_{a\ell}\right),
+\qquad E[N_{j,a}]=Nr_a>0.
+$$
+
+For i.i.d. clusters with finite first moments, the strong law applies to each total separately.
+The numerator and denominator may be dependent within a cluster.
+Dividing their limits gives
+
+$$
+\frac{\sum_{j=1}^J U_{j,a}}{\sum_{j=1}^J N_{j,a}}
+\xrightarrow{p}
+\frac{E[U_{j,a}]}{E[N_{j,a}]}
+=\beta_a+\sum_{\ell=1}^M\delta_{a,\ell}q_{a\ell}.
+$$
+
+Subtracting the control limit from the limit for arm $m$ gives (19).
+
+### Balanced Dirichlet design
+
+Under (14), rewrite (18) as
+
+$$
+q_{a\ell}=h\mathbf{1}\{\ell=a\}+\frac{1-h}{M+1},
+\qquad
+h=\frac1N+\frac{N-1}{N}\rho_T(\bar\alpha).
+$$
+
+Under uniform policy $m$, the only nonzero treatment share is the share for $m$.
+Under uniform control, all noncontrol shares are zero.
+Subtracting $\Psi_m^{\mathrm{GATE}}=(\beta_m+\delta_{m,m})-\beta_0$ in (11) from (19) cancels the intercepts and gives (20).
+
+$$
+\begin{aligned}
+\mathrm{Bias}_m(\bar\alpha)
+&=\sum_{\ell=1}^M\delta_{m,\ell}(q_{m\ell}-\mathbf{1}\{\ell=m\})
+-\sum_{\ell=1}^M\delta_{0,\ell}q_{0\ell}\\
+&=\frac{N-1}{N}\{1-\rho_T(\bar\alpha)\}
+\left[\frac{1}{M+1}\sum_{\ell=1}^M(\delta_{m,\ell}-\delta_{0,\ell})-\delta_{m,m}\right].
+\end{aligned}
+$$
+
+The probability-limit bias vanishes when $N=1$ or all exposure slopes are zero.
+Section 5.4 uses it to approximate finite-sample bias for tuning.
+
+### Conditioning on every arm being represented
+
+The moments above use the assignment law $D$ before the redraw rule in Appendix B.
+For each arm, the normalized count converges almost surely to $Nr_a>0$.
+With finitely many arms, the union bound gives
+
+$$
+\Pr_D[\mathbf A\notin\mathcal V]
+\le \sum_{a=0}^M \Pr_D\!\left[\sum_{j=1}^J N_{j,a}=0\right]\to0.
+$$
+
+For any estimation-error event $B_J$ whose probability tends to zero,
+
+$$
+\Pr_{\mathcal S,D}[B_J\mid\mathbf A\in\mathcal V]
+\le\frac{\Pr_{\mathcal S,D}[B_J]}{\Pr_D[\mathbf A\in\mathcal V]}\to0.
+$$
+
+Thus conditioning on every arm being represented preserves (19).
 
 ## The Dirichlet normalizing integral
 
-Write $K=M+1$, $\alpha_+=\sum_a\alpha_a$, and
+For positive shapes, the normalizing integral used in Proposition 2 is
 
-\[
-k_\alpha(p)=\prod_a p_a^{\alpha_a-1},
-\qquad
-Z(\alpha)=\frac{\prod_a\Gamma(\alpha_a)}{\Gamma(\alpha_+)}.
-\]
+$$
+Z(\alpha)=\int_{\Delta_M^\circ} k_\alpha(\pi)\,d\pi
+=\frac{\prod_{a=0}^M\Gamma(\alpha_a)}{\Gamma(\alpha_+)}.
+$$
 
-For positive shapes, the analytic identity used by the Lean development is
+Here $d\pi$ denotes Lebesgue measure in the first $M$ coordinates, with the last coordinate determined by the unit-sum constraint.
+The Lean proof proceeds by induction on the dimension.
+In dimension zero the simplex is a point with unit mass.
+In dimension $n+1$, write $\pi=(t,(1-t)q)$ with $0<t<1$ and $q$ in the dimension-$n$ simplex.
+Scaling the $n$ free coordinates of $q$ gives a Jacobian factor $(1-t)^n$.
+Integrating first over the smaller simplex and then over $t$ gives
 
-\[
-\int_{\Delta^\circ_{K-1}}k_\alpha(p)\,dp=Z(\alpha).
-\]
-
-Here $dp$ means Lebesgue measure in the first $K-1$ coordinates, with the final coordinate determined by the unit-sum constraint.
-This is the usual Dirichlet normalization; see the [Duke notes on the Dirichlet distribution](https://www2.stat.duke.edu/~st118/sta941/dirichlet.pdf).
-
-A direct derivation starts from the product of Gamma integrals:
-
-\[
-\prod_a\Gamma(\alpha_a)
-=\int_{(0,\infty)^K}e^{-\sum_a x_a}\prod_a x_a^{\alpha_a-1}\,dx.
-\]
-
-Set $t=\sum_a x_a$ and $x_a=tp_a$.
-The absolute Jacobian in coordinates $(t,p_1,\ldots,p_{K-1})$ is $t^{K-1}$.
-The powers of $t$ combine to $t^{\alpha_+-1}$, giving
-
-\[
-\prod_a\Gamma(\alpha_a)
-=\left\{\int_0^\infty e^{-t}t^{\alpha_+-1}\,dt\right\}
-\left\{\int_{\Delta^\circ_{K-1}}k_\alpha(p)\,dp\right\}.
-\]
-
-Tonelli applies because the integrand is nonnegative.
-Positive shapes make the Gamma factors finite and strictly positive, so division by $\Gamma(\alpha_+)$ gives the identity.
-For $K=1$, use the point mass at $p_1=1$.
-
-The Lean proof uses successive Beta integrals instead of the single multivariate Gamma transformation above.
-At dimension zero the chart is a single point with unit mass.
-At dimension $n+1$, write the simplex vector as $(t,(1-t)q)$, with $0<t<1$ and $q$ in the dimension-$n$ chart.
-The reference measure includes $(1-t)^n$, the Jacobian for scaling the $n$ free tail coordinates.
-This measure is independent of the shape parameters.
-Multiplying it by the density kernel produces a Beta integral in $t$ and the lower-dimensional Dirichlet integral:
-
-\[
+$$
 Z(\alpha)=B\!\left(\alpha_0,\sum_{a>0}\alpha_a\right)Z(\alpha_{\mathrm{tail}}).
-\]
+$$
 
-The Gamma factors cancel to give the displayed normalizer.
-`simplexChart_hasDirichletNormalization` checks this induction, and `simplexChartVolume_real_univ` checks that the reference volume is $1/n!$.
-`simplexChart_coordinate_measure` separately proves that the free-coordinate pushforward is ordinary Lebesgue measure restricted to the open simplex, using Tonelli and scalar volume scaling on each slice.
-`coordinateSimplex_dirichlet_integral` then states the normalizing identity directly in coordinate Lebesgue measure.
-
-The generic moment lemmas retain `HasDirichletNormalization` as a reusable interface.
-`ConcreteDirichlet.lean` supplies its proof, so the concrete posterior, exposure, and bias corollaries have no such hypothesis.
-
-## Posterior and realized exposure moments
-
-Multiplying the density kernel by the categorical likelihood $p_m$ gives
-
-\[
-p_m k_\alpha(p)=k_{\alpha+e_m}(p).
-\]
-
-The Gamma recurrence implies
-
-\[
-\frac{Z(\alpha+e_m)}{Z(\alpha)}=\frac{\alpha_m}{\alpha_+}.
-\]
-
-Consequently, the posterior coordinate mean is
-
-\[
-E[\Pi_\ell\mid A_i=m]
-=\frac{\int p_m p_\ell k_\alpha(p)\,dp}{\int p_m k_\alpha(p)\,dp}
-=\frac{Z(\alpha+e_m+e_\ell)}{Z(\alpha+e_m)}
-=\frac{\alpha_\ell+\mathbf1\{\ell=m\}}{\alpha_++1}.
-\]
-
-The numerator includes both parameter increments when $\ell=m$.
-`DirichletMoments.lean` proves the kernel tilt and normalizer ratio.
-It also derives integrability of assignment-density terms from simplex bounds and the normalizing identity.
-
-The realized exposure share includes the focal unit:
-
-\[
-p_\ell(A)=\frac{\mathbf1\{A_i=\ell\}}N
-+\frac1N\sum_{r\ne i}\mathbf1\{A_r=\ell\}.
-\]
-
-For distinct units, the conditional categorical assignment mass gives joint arm mass $E[\Pi_m\Pi_\ell]$.
-The focal arm's marginal mass is $E[\Pi_m]$.
-Thus
-
-\[
-E[p_\ell(A)\mid A_i=m]
-=\frac{\mathbf1\{m=\ell\}}N
-+\frac{N-1}N\frac{E[\Pi_m\Pi_\ell]}{E[\Pi_m]}.
-\]
-
-Substituting the posterior mean above proves Proposition 2, using the proved normalizing integral.
-The assignment-mass and focal-unit steps are checked independently of that integral in `ExposureMoments.lean`.
-
-## The finite implementation library
-
-For library vectors $\pi^{(k)}$ and deployment weights $w_k$, require nonnegative entries, unit-sum vectors, nonnegative weights, and $\sum_k w_k=1$.
-The assignment law is
-
-\[
-\Pr[A=a]=\sum_k w_k\prod_i\pi^{(k)}_{a_i}.
-\]
-
-The code checks nonnegativity and normalization of this law and derives, for a positive focal-arm marginal,
-
-\[
-E[p_\ell(A)\mid A_i=m]
-=\frac{\mathbf1\{m=\ell\}}N
-+\frac{N-1}N
-\frac{\sum_k w_k\pi^{(k)}_m\pi^{(k)}_\ell}{\sum_k w_k\pi^{(k)}_m}.
-\]
-
-This expression allows unbalanced marginals and boundary vectors with zero entries.
-It uses the actual library moments, so substituting the ideal Dirichlet formula is unnecessary.
-
-## From cluster totals to the DM limit
-
-For arm $a$, define $U_{j,a}=\sum_i\mathbf1\{A_{j,i}=a\}Y_{j,i}$ and $C_{j,a}=\sum_i\mathbf1\{A_{j,i}=a\}$.
-Let $r_a=\Pr[A_{j,i}=a]>0$ and $q_{a\ell}=E[p_{j[\ell]}\mid A_{j,i}=a]$, common across units under the exchangeable assignment law.
-The linear model and $E[\varepsilon_{j,i}\mid A_j]=0$ imply
-
-\[
-E[\mathbf1\{A_{j,i}=a\}\varepsilon_{j,i}]=0,
-\qquad
-E[\mathbf1\{A_{j,i}=a\}p_{j[\ell]}]=r_a q_{a\ell}.
-\]
-
-These are the selected residual and exposure-moment restrictions used in `LinearMean.lean`.
-Integrating the selected outcome and summing over units yields
-
-\[
-E[U_{j,a}]=Nr_a\left(\beta_a+\sum_{\ell=1}^M\delta_{a,\ell}q_{a\ell}\right),
-\qquad E[C_{j,a}]=Nr_a>0.
-\]
-
-With integrable cluster totals and i.i.d. clusters, the strong law applies to each total separately.
-Their normalized sums converge almost surely, and division by the positive limiting count gives
-
-\[
-\frac{\sum_{j=1}^J U_{j,a}}{\sum_{j=1}^J C_{j,a}}
-\longrightarrow
-\frac{E[U_{j,a}]}{E[C_{j,a}]}
-=\beta_a+\sum_{\ell=1}^M\delta_{a,\ell}q_{a\ell}.
-\]
-
-Subtracting the control limit and passing from almost-sure convergence to convergence in probability gives the manuscript's DM limit.
-The Lean theorem uses pairwise independent, identically distributed cluster states, which suffices for the real-valued strong law and is implied by the paper's i.i.d. assumption.
-No independence between numerator and denominator within a cluster is required.
-
-Positive limiting counts also imply eventually positive denominators almost surely.
-The empty-arm probabilities tend to zero.
-For finitely many required arms, their union bound gives $\Pr[G_J]\to1$, where $G_J$ is the event that every required arm is nonempty.
-For any estimator-deviation event $B_J$,
-
-\[
-\Pr[B_J\mid G_J]\le\frac{\Pr[B_J]}{\Pr[G_J]}\to0
-\]
-
-whenever $\Pr[B_J]\to0$.
-The vanishing empty-arm probability and the conditioning bound are checked in `RatioLimit.lean`.
-
-## Bias and interpretation
-
-For the balanced Dirichlet law, put $\rho_T=1/(K\alpha+1)$ and $h=1/N+(N-1)\rho_T/N$.
-The derived exposure formula equals $h\mathbf1\{a=\ell\}+(1-h)/K$.
-Subtracting the model-implied GATE gives
-
-\[
-\operatorname{Bias}_m
-=\frac{N-1}N(1-\rho_T)
-\left\{\frac1K\sum_{\ell=1}^M(\delta_{m,\ell}-\delta_{0,\ell})-\delta_{m,m}\right\}.
-\]
-
-`dirichlet_exposure_bias_from_normalization` checks the substitution from the derived density-based exposure moments into this expression.
-`concrete_dirichlet_exposure_bias` supplies the normalization proof and gives the result for the concrete Dirichlet law.
-The result is a difference between a probability limit and the GATE.
-It is not an exact expectation of the finite-sample DM ratio.
-At $N=1$ the exposure is determined by the focal arm and the displayed bias is zero.
-With all exposure slopes zero, it is also zero.
-The cluster-uniform limit as $\alpha\downarrow0$ is a boundary limit; the Dirichlet density calculations themselves require $\alpha>0$.
+Substituting the Beta integral and cancelling Gamma factors gives the normalizer.
+`simplexChart_hasDirichletNormalization` checks the induction.
+`simplexChart_coordinate_measure` identifies the measure on the free coordinates, and `coordinateSimplex_dirichlet_integral` states the result in those coordinates.

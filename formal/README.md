@@ -9,7 +9,7 @@ Install Git, Bash, and [Lean/Elan](https://lean-lang.org/install/).
 Elan selects the compiler pinned in `lean-toolchain`.
 The first setup needs internet access and several gigabytes of disk space.
 
-From the repository root:
+Run these commands from the repository root.
 
 ```sh
 bash formal/scripts/setup
@@ -25,19 +25,18 @@ The project treats Lean warnings as errors.
 
 ## Mathematical scope
 
-The checked results cover:
+- **Proposition 1 and Appendix C.1.**
+  Under complete cluster randomization with equal cluster sizes and fixed positive cluster counts for treatment and control, the difference-in-means estimator is design-unbiased for the sample GATE.
+  Averaging over sampling gives the population GATE under integrable arm means and identically distributed cluster contrasts.
+- **Proposition 2 and Appendix C.2.**
+  The proofs derive the Dirichlet normalizing integral, the posterior mean in (17), and the expected realized share in (18).
+  A separate result gives the exact conditional exposure moments for a finite library with specified deployment probabilities.
+- **Section 5.3 and Appendix C.3.**
+  The proofs derive the probability limit in (19) from cluster totals under the linear mean model and show how the balanced Dirichlet moments yield the bias in (20).
+  Section 5.4 uses this bias as a finite-sample approximation.
 
-- Unbiasedness of the pooled difference-in-means estimator for the population GATE under uniform shuffling of fixed arm slots, equal cluster sizes, integrable arm means, and identical cluster-contrast laws.
-- Fixed arm counts, inclusion probabilities, positive estimator denominators, and the equivalence of unit pooling and cluster averaging in that design.
-- Exposure moments derived from categorical assignment masses, including exact finite-library moments for arbitrary deployment weights.
-- The DM probability limit from the cluster strong law and the linear mean model, including the effect of conditioning on nonempty arms.
-- The Dirichlet normalizing integral for coordinate simplex volume, posterior moments, exposure moments, and bias substitution.
-
-The generic Dirichlet lemmas accept a normalization certificate for reuse with different measure representations.
-The concrete-law corollaries supply that certificate from proved Beta-integral and measure-transport theorems.
-The concrete results require finite nonempty arm and unit sets and positive shape parameters.
-The [written calculations](DERIVATIONS.md) explain both the mathematical argument and its Lean implementation.
-See [PROOF_MAP.md](PROOF_MAP.md) for the manuscript correspondence and mathematical scope.
+The [proof map](PROOF_MAP.md) links the equations to Lean declarations and lists their assumptions.
+The [derivations](DERIVATIONS.md) give the calculations in the paper's notation.
 
 ## Files
 
@@ -54,4 +53,4 @@ See [PROOF_MAP.md](PROOF_MAP.md) for the manuscript correspondence and mathemati
 | [SimplexCoordinates.lean](HomogeneousPolicy/SimplexCoordinates.lean) | Transport to coordinate Lebesgue measure and the coordinate simplex integral. |
 | [ConcreteDirichlet.lean](HomogeneousPolicy/ConcreteDirichlet.lean) | Concrete assignment-law, posterior, exposure, and bias results with normalization discharged. |
 | [RatioLimit.lean](HomogeneousPolicy/RatioLimit.lean) | Strong laws, convergence in probability, empty arms, and conditioning. |
-| [LinearMean.lean](HomogeneousPolicy/LinearMean.lean) | Selected residual restrictions, expected arm totals, and the linear-model DM limit. |
+| [LinearMean.lean](HomogeneousPolicy/LinearMean.lean) | Selected residual restrictions, expected arm totals, and the probability limit in (19). |
