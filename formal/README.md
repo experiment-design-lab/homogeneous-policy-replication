@@ -27,7 +27,7 @@ The project treats Lean warnings as errors.
 
 The checked results cover:
 
-- Unbiasedness of pooled difference in means for the population GATE under uniform shuffling of fixed arm slots, equal cluster sizes, integrable arm means, and identical cluster-contrast laws.
+- Unbiasedness of the pooled difference-in-means estimator for the population GATE under uniform shuffling of fixed arm slots, equal cluster sizes, integrable arm means, and identical cluster-contrast laws.
 - Fixed arm counts, inclusion probabilities, positive estimator denominators, and the equivalence of unit pooling and cluster averaging in that design.
 - Exposure moments derived from categorical assignment masses, including exact finite-library moments for arbitrary deployment weights.
 - The DM probability limit from the cluster strong law and the linear mean model, including the effect of conditioning on nonempty arms.

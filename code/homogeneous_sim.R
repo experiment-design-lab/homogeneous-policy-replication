@@ -1128,7 +1128,7 @@ render_publication_outputs <- function() {
           data.frame(
             rho_u = rho_u,
             rho_t = result$cell$rho_t,
-            method = c("LM with fallback", "Difference in means"),
+            method = c("LM with fallback", "Difference-in-means estimator"),
             RMSE = c(
               method_row(result, "lm")$average_arm_rmse,
               method_row(result, "dm")$average_arm_rmse
@@ -1140,7 +1140,7 @@ render_publication_outputs <- function() {
   )
   plot_rows$method <- factor(
     plot_rows$method,
-    levels = c("LM with fallback", "Difference in means")
+    levels = c("LM with fallback", "Difference-in-means estimator")
   )
   plot_rows$rho_u_label <- factor(
     plot_rows$rho_u,
@@ -1169,15 +1169,15 @@ render_publication_outputs <- function() {
       ) +
       ggplot2::scale_colour_manual(name = NULL, values = c(
         "LM with fallback" = "grey15",
-        "Difference in means" = "grey60"
+        "Difference-in-means estimator" = "grey60"
       )) +
       ggplot2::scale_shape_manual(name = NULL, values = c(
         "LM with fallback" = 16,
-        "Difference in means" = 17
+        "Difference-in-means estimator" = 17
       )) +
       ggplot2::scale_linetype_manual(values = c(
         "LM with fallback" = "dashed",
-        "Difference in means" = "dotted"
+        "Difference-in-means estimator" = "dotted"
       ), guide = "none") +
       ggplot2::theme_minimal(base_size = 11) +
       ggplot2::theme(
@@ -1203,7 +1203,7 @@ render_publication_outputs <- function() {
     include_legend = FALSE
   )
   dm_plot <- base_plot(
-    plot_rows[plot_rows$method == "Difference in means", , drop = FALSE],
+    plot_rows[plot_rows$method == "Difference-in-means estimator", , drop = FALSE],
     include_legend = FALSE
   )
   ggplot2::ggsave(

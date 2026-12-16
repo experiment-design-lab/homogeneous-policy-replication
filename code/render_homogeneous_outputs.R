@@ -62,7 +62,7 @@ engine_md5 <- unname(tools::md5sum("homogeneous_sim.R"))
 # Require an exact match to the supported simulation-source and bundle hashes.
 supported_source_pair <-
   identical(bundle$source$md5, "e1941c571b596dd9d3b762e5f9ba808e") &&
-  identical(engine_md5, "2eeff521abdc6fd7e8cda2e34fef69c5")
+  identical(engine_md5, "08f682f8aada1b11d1a0f5d48d354fad")
 if (!identical(bundle$source$md5, engine_md5) && !supported_source_pair) {
   stop(
     "The saved bundle does not match code/homogeneous_sim.R; do not render mixed-provenance outputs.",
@@ -301,7 +301,7 @@ plot_rows <- do.call(
         data.frame(
           rho_u = rho_u,
           rho_t = result$cell$rho_t,
-          method = c("LM", "Difference in means"),
+          method = c("LM", "Difference-in-means estimator"),
           RMSE = c(
             method_row(result, "lm")$average_arm_rmse,
             method_row(result, "dm")$average_arm_rmse
@@ -314,7 +314,7 @@ plot_rows <- do.call(
 )
 plot_rows$method <- factor(
   plot_rows$method,
-  levels = c("LM", "Difference in means")
+  levels = c("LM", "Difference-in-means estimator")
 )
 plot_rows$rho_u_label <- factor(
   plot_rows$rho_u,
@@ -345,15 +345,15 @@ plot <- ggplot2::ggplot(
   ) +
   ggplot2::scale_colour_manual(name = NULL, values = c(
     "LM" = "grey15",
-    "Difference in means" = "grey60"
+    "Difference-in-means estimator" = "grey60"
   )) +
   ggplot2::scale_shape_manual(name = NULL, values = c(
     "LM" = 16,
-    "Difference in means" = 17
+    "Difference-in-means estimator" = 17
   )) +
   ggplot2::scale_linetype_manual(values = c(
     "LM" = "dashed",
-    "Difference in means" = "dotted"
+    "Difference-in-means estimator" = "dotted"
   ), guide = "none") +
   ggplot2::theme_minimal(base_size = 11) +
   ggplot2::theme(

@@ -17,7 +17,7 @@ The [written derivations](DERIVATIONS.md) give the calculations and explain the 
 | Observed outcomes | `observedOutcome`; `uniformObserved` under cluster-uniform assignment. |
 | Uniform-policy cluster mean | `clusterMean`. |
 | Sample GATE | `pooledGate`, equal to `sampleGate` under equal cluster sizes. |
-| Pooled difference in means | `unitDM`. |
+| Pooled difference-in-means estimator | `unitDM`. |
 | Design expectation | `average` over the finite permutation type. |
 
 The local assignment input encodes partial interference as a model restriction.
