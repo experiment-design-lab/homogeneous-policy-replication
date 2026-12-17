@@ -57,10 +57,10 @@ The paper's i.i.d. cluster sampling gives the common distribution.
 
 ## Proposition 2 and Appendix C.2
 
-[ExposureMoments.lean](HomogeneousPolicy/ExposureMoments.lean) derives arm probabilities and distinct-unit joint probabilities from independent categorical draws conditional on $\Pi_j$.
+[ExposureMoments.lean](HomogeneousPolicy/ExposureMoments.lean) derives arm probabilities and distinct-unit joint probabilities from independent categorical draws conditional on $\boldsymbol{\Pi}_j$.
 `conditionalExposure_from_pair_masses` separates the focal unit's contribution from those of the other $N_j-1$ units.
 `mixture_conditional_exposure` gives the result for a general mixing law.
-For the finite library in Section 5.1, `library_conditional_exposure` uses the library vectors and their deployment probabilities, with a positive marginal probability for the focal arm.
+For the finite library in Section 5.1, `library_conditional_exposure` derives the exposure moment in Appendix B from the vectors $\boldsymbol{\pi}^{(k)}$ and their deployment probabilities, assuming a positive marginal probability for the focal arm.
 
 [DirichletMoments.lean](HomogeneousPolicy/DirichletMoments.lean) derives the posterior mean by updating the density and taking the ratio of normalizing integrals.
 The generic lemmas use `HasDirichletNormalization`.
@@ -76,11 +76,11 @@ The following results require positive shapes and carry no normalization assumpt
 | `concrete_dirichlet_posterior_mean` | Equation (17) with all shapes set to $\bar\alpha$. |
 | `concrete_dirichlet_conditional_exposure` | Expected realized share for arbitrary positive shapes, including $\kappa w_a$ in (16). |
 | `concrete_balanced_dirichlet_exposure` | Equation (18) under the symmetric design in (14). |
-| `concrete_dirichlet_exposure_bias` | Equation (20) after substituting the balanced moments into the contrast in (19) and subtracting (11). |
+| `concrete_dirichlet_exposure_bias` | Equation (20) after substituting (18) into (19) and subtracting (11). |
 
 ## Section 5.3 and Appendix C.3
 
-[LinearMean.lean](HomogeneousPolicy/LinearMean.lean) uses Equation (10) with $c$ absorbed into $\delta$.
+[LinearMean.lean](HomogeneousPolicy/LinearMean.lean) uses Equation (10) with $c$ absorbed into $\boldsymbol{\delta}$.
 For each arm, the inputs are a common positive marginal probability $r_a$, the moments $E[\mathbf{1}\{A_{j,i}=a\}p_{j[\ell]}(\mathbf A_j)]=r_a q_{a\ell}$, and $E[\mathbf{1}\{A_{j,i}=a\}\varepsilon_{j,i}]=0$.
 Within-cluster exchangeability of assignment and the paper's conditional mean assumption supply these restrictions.
 The assignment-moment and probability-limit proofs are separate.
@@ -106,5 +106,6 @@ Equation (20) gives the probability-limit bias used to approximate finite-sample
 
 ## Scope
 
-The [derivations](DERIVATIONS.md) show three steps outside the companion build, namely the correlation calculation, the two limits following (18), and the finite union bound.
+The [derivations](DERIVATIONS.md) also give the correlation calculation, the limiting values of the expected share in (18), and the finite union bound.
+These calculations are outside the companion build.
 The EATE in (2), the covariance model, OLS estimability, unequal-size tuning, RMSE optimization, and the numerical simulations are outside the formalization.

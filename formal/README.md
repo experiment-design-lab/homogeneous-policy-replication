@@ -7,7 +7,7 @@ This companion runs independently of the R simulations.
 
 Install Git, Bash, and [Lean/Elan](https://lean-lang.org/install/).
 Elan selects the compiler pinned in `lean-toolchain`.
-The first setup needs internet access and several gigabytes of disk space.
+Setup requires an internet connection and several GB of disk space.
 
 Run these commands from the repository root.
 
@@ -32,7 +32,7 @@ The project treats Lean warnings as errors.
   The proofs derive the Dirichlet normalizing integral, the posterior mean in (17), and the expected realized share in (18).
   A separate result gives the exact conditional exposure moments for a finite library with specified deployment probabilities.
 - **Section 5.3 and Appendix C.3.**
-  The proofs derive the probability limit in (19) from cluster totals under the linear mean model and show how the balanced Dirichlet moments yield the bias in (20).
+  The proofs derive the probability limit in (19) from cluster totals under the linear mean model and the bias in (20) for the symmetric Dirichlet design.
   Section 5.4 uses this bias as a finite-sample approximation.
 
 The [proof map](PROOF_MAP.md) links the equations to Lean declarations and lists their assumptions.
@@ -45,7 +45,7 @@ The [derivations](DERIVATIONS.md) give the calculations in the paper's notation.
 | [Basic.lean](HomogeneousPolicy/Basic.lean) | Potential outcomes, estimands, estimators, and equal-size weighting identities. |
 | [FiniteExpectation.lean](HomogeneousPolicy/FiniteExpectation.lean) | Finite averages and uniform-permutation marginals. |
 | [CompleteRandomization.lean](HomogeneousPolicy/CompleteRandomization.lean) | Fixed counts, positive denominators, and conditional unbiasedness. |
-| [BiasAlgebra.lean](HomogeneousPolicy/BiasAlgebra.lean) | Intercept cancellation and balanced bias algebra. |
+| [BiasAlgebra.lean](HomogeneousPolicy/BiasAlgebra.lean) | Intercept cancellation and the bias formula for the symmetric Dirichlet design. |
 | [Superpopulation.lean](HomogeneousPolicy/Superpopulation.lean) | Integrability and the population expectation in Proposition 1. |
 | [ExposureMoments.lean](HomogeneousPolicy/ExposureMoments.lean) | Categorical mixtures, focal-unit contributions, and finite-library moments. |
 | [DirichletMoments.lean](HomogeneousPolicy/DirichletMoments.lean) | Density tilting, Gamma ratios, and exposure-to-bias substitution given the normalizing integral. |

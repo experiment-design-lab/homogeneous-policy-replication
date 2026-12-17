@@ -8,7 +8,7 @@ The [proof map](PROOF_MAP.md) identifies the corresponding Lean results and thei
 Fix the sample $\mathcal S$ of potential outcomes.
 With equal cluster size $N$ and $J_a>0$ clusters assigned to arm $a\in\{0,m\}$, the denominator for that arm in Equation (4) is $NJ_a$.
 Under complete cluster randomization, $\Pr_D[A_{j,i}=a\mid\mathcal S]=J_a/J$.
-Taking the design expectation gives Equation (S2).
+Each unit's potential outcome therefore has expected weight $(J_a/J)/(NJ_a)=1/(JN)$ in the corresponding arm mean, giving Equation (S2).
 
 $$
 E_D[\widehat\Psi_m^{\mathrm{DM}}\mid\mathcal S]
@@ -25,25 +25,24 @@ E_{\mathcal S,D}[\widehat\Psi_m^{\mathrm{DM}}]
 =\Psi_m^{\mathrm{GATE}}.
 $$
 
-Equal cluster sizes give every unit the same weight.
 This expectation calculation allows dependence among units in the same cluster.
 
 ## Proposition 2. Conditional exposure moments
 
-Write $\alpha_a$ for the Dirichlet shape of arm $a$ and $\alpha_+=\sum_{a=0}^M\alpha_a$.
+Write $\boldsymbol{\alpha}=(\alpha_0,\ldots,\alpha_M)^\top$ for the vector of Dirichlet shape parameters and $\alpha_+=\sum_{a=0}^M\alpha_a$.
 In (14), $\alpha_a=\bar\alpha$ for every arm, so $\alpha_+=(M+1)\bar\alpha$.
 In (16), $\alpha_a=\kappa w_a$ and $\alpha_+=\kappa$.
 
 ### Conditioning on the focal assignment
 
-For a probability vector $\pi$, let $k_\alpha(\pi)=\prod_{a=0}^M\pi[a]^{\alpha_a-1}$ and let $Z(\alpha)$ be its integral over the simplex.
-The likelihood of $A_{j,i}=m$ given $\Pi_j=\pi$ is $\pi[m]$.
-Writing $e_m$ for the vector with a one at $m$ and zeros elsewhere gives
+For a probability vector $\boldsymbol{\pi}$, let $k_{\boldsymbol{\alpha}}(\boldsymbol{\pi})=\prod_{a=0}^M\pi[a]^{\alpha_a-1}$ and let $Z(\boldsymbol{\alpha})$ be its integral over the simplex.
+The probability of $A_{j,i}=m$ given $\boldsymbol{\Pi}_j=\boldsymbol{\pi}$ is $\pi[m]$.
+Writing $\mathbf e_m$ for the vector with a one at $m$ and zeros elsewhere gives
 
 $$
-\pi[m]k_\alpha(\pi)=k_{\alpha+e_m}(\pi),
+\pi[m]k_{\boldsymbol{\alpha}}(\boldsymbol{\pi})=k_{\boldsymbol{\alpha}+\mathbf e_m}(\boldsymbol{\pi}),
 \qquad
-\frac{Z(\alpha+e_m)}{Z(\alpha)}=\frac{\alpha_m}{\alpha_+}.
+\frac{Z(\boldsymbol{\alpha}+\mathbf e_m)}{Z(\boldsymbol{\alpha})}=\frac{\alpha_m}{\alpha_+}.
 $$
 
 The second identity follows from the normalizing integral below and the Gamma recurrence.
@@ -51,11 +50,11 @@ Applying it to the updated shape vector gives
 
 $$
 E[\Pi_j[\ell]\mid A_{j,i}=m]
-=\frac{Z(\alpha+e_m+e_\ell)}{Z(\alpha+e_m)}
+=\frac{Z(\boldsymbol{\alpha}+\mathbf e_m+\mathbf e_\ell)}{Z(\boldsymbol{\alpha}+\mathbf e_m)}
 =\frac{\alpha_\ell+\mathbf{1}\{\ell=m\}}{\alpha_++1}.
 $$
 
-For $r\ne i$, conditional independence given $\Pi_j$ makes this the probability that unit $r$ receives $\ell$ given that unit $i$ receives $m$.
+For $r\ne i$, conditional independence given $\boldsymbol{\Pi}_j$ makes this the probability that unit $r$ receives $\ell$ given that unit $i$ receives $m$.
 Unit $i$ itself contributes $\mathbf{1}\{\ell=m\}$ to the count in arm $\ell$.
 Thus
 
@@ -85,7 +84,7 @@ This gives $\rho_T(\bar\alpha)=1/((M+1)\bar\alpha+1)$ in (15) and $1/(\kappa+1)$
 
 ### Finite implementation library
 
-For the $K$ probability vectors in Section 5.1, write $\lambda_k$ for the probability of selecting $\pi^{(k)}$, with $\lambda_k\ge0$ and $\sum_{k=1}^K\lambda_k=1$.
+For the $K$ probability vectors in Section 5.1, write $\lambda_k$ for the probability of selecting $\boldsymbol{\pi}^{(k)}$, with $\lambda_k\ge0$ and $\sum_{k=1}^K\lambda_k=1$.
 The probability of a particular labeled assignment is
 
 $$
@@ -126,7 +125,7 @@ E[\mathbf{1}\{A_{j,i}=a\}\varepsilon_{j,i}]=0,
 E[\mathbf{1}\{A_{j,i}=a\}p_{j[\ell]}(\mathbf A_j)]=r_a q_{a\ell}.
 $$
 
-With $c$ absorbed into $\delta$ in (10), summing over units gives
+With $c$ absorbed into $\boldsymbol{\delta}$ in (10), summing over units gives
 
 $$
 E[U_{j,a}]=Nr_a\left(\beta_a+\sum_{\ell=1}^M\delta_{a,\ell}q_{a\ell}\right),
@@ -146,28 +145,32 @@ $$
 
 Subtracting the control limit from the limit for arm $m$ gives (19).
 
-### Balanced Dirichlet design
+### Symmetric Dirichlet design
 
-Under (14), rewrite (18) as
-
-$$
-q_{a\ell}=h\mathbf{1}\{\ell=a\}+\frac{1-h}{M+1},
-\qquad
-h=\frac1N+\frac{N-1}{N}\rho_T(\bar\alpha).
-$$
-
-Under uniform policy $m$, the only nonzero treatment share is the share for $m$.
-Under uniform control, all noncontrol shares are zero.
-Subtracting $\Psi_m^{\mathrm{GATE}}=(\beta_m+\delta_{m,m})-\beta_0$ in (11) from (19) cancels the intercepts and gives (20).
+Under uniform assignment to arm $a$, the share in arm $\ell$ is $\mathbf{1}\{\ell=a\}$.
+Subtracting the GATE $(\beta_m+\delta_{m,m})-\beta_0$ in (11) from (19) cancels the intercepts, leaving
 
 $$
-\begin{aligned}
 \mathrm{Bias}_m(\bar\alpha)
-&=\sum_{\ell=1}^M\delta_{m,\ell}(q_{m\ell}-\mathbf{1}\{\ell=m\})
--\sum_{\ell=1}^M\delta_{0,\ell}q_{0\ell}\\
-&=\frac{N-1}{N}\{1-\rho_T(\bar\alpha)\}
+=\sum_{\ell=1}^M\delta_{m,\ell}(q_{m\ell}-\mathbf{1}\{\ell=m\})
+-\sum_{\ell=1}^M\delta_{0,\ell}q_{0\ell}.
+$$
+
+For the symmetric Dirichlet design in (14), we can write (18) as
+
+$$
+q_{a\ell}-\mathbf{1}\{\ell=a\}
+=\frac{N-1}{N}\{1-\rho_T(\bar\alpha)\}
+\left(\frac{1}{M+1}-\mathbf{1}\{\ell=a\}\right).
+$$
+
+Since both sums start at $\ell=1$, the indicator picks out $\delta_{m,m}$ in the first sum and is zero throughout the second.
+Factoring out the common term gives (20).
+
+$$
+\mathrm{Bias}_m(\bar\alpha)
+=\frac{N-1}{N}\{1-\rho_T(\bar\alpha)\}
 \left[\frac{1}{M+1}\sum_{\ell=1}^M(\delta_{m,\ell}-\delta_{0,\ell})-\delta_{m,m}\right].
-\end{aligned}
 $$
 
 The probability-limit bias vanishes when $N=1$ or all exposure slopes are zero.
@@ -198,19 +201,19 @@ Thus conditioning on every arm being represented preserves (19).
 For positive shapes, the normalizing integral used in Proposition 2 is
 
 $$
-Z(\alpha)=\int_{\Delta_M^\circ} k_\alpha(\pi)\,d\pi
+Z(\boldsymbol{\alpha})=\int_{\Delta_M^\circ} k_{\boldsymbol{\alpha}}(\boldsymbol{\pi})\,d\boldsymbol{\pi}
 =\frac{\prod_{a=0}^M\Gamma(\alpha_a)}{\Gamma(\alpha_+)}.
 $$
 
-Here $d\pi$ denotes Lebesgue measure in the first $M$ coordinates, with the last coordinate determined by the unit-sum constraint.
+Here $d\boldsymbol{\pi}$ denotes Lebesgue measure in the first $M$ coordinates, with the last coordinate determined by the unit-sum constraint.
 The Lean proof proceeds by induction on the dimension.
 In dimension zero the simplex is a point with unit mass.
-In dimension $n+1$, write $\pi=(t,(1-t)q)$ with $0<t<1$ and $q$ in the dimension-$n$ simplex.
-Scaling the $n$ free coordinates of $q$ gives a Jacobian factor $(1-t)^n$.
+In dimension $n+1$, write $\boldsymbol{\pi}=(t,(1-t)\mathbf q)$ with $0<t<1$ and $\mathbf q$ in the dimension-$n$ simplex.
+Scaling the $n$ free coordinates of $\mathbf q$ gives a Jacobian factor $(1-t)^n$.
 Integrating first over the smaller simplex and then over $t$ gives
 
 $$
-Z(\alpha)=B\!\left(\alpha_0,\sum_{a>0}\alpha_a\right)Z(\alpha_{\mathrm{tail}}).
+Z(\boldsymbol{\alpha})=B\!\left(\alpha_0,\sum_{a>0}\alpha_a\right)Z(\boldsymbol{\alpha}_{\mathrm{tail}}).
 $$
 
 Substituting the Beta integral and cancelling Gamma factors gives the normalizer.

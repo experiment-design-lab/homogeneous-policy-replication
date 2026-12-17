@@ -65,6 +65,5 @@ bash formal/scripts/lake build
 ```
 
 Lean and Mathlib are pinned to version 4.36.0.
-Initial setup requires internet access and several gigabytes of disk space.
 The build type-checks all 111 theorems.
 See the [Lean README](formal/README.md) for verification details, the [proof map](formal/PROOF_MAP.md) for the manuscript correspondence, and the [derivations](formal/DERIVATIONS.md) for the mathematical arguments.
