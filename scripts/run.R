@@ -26,6 +26,7 @@ run_script <- function(script, options = character()) {
 }
 if (task == "render") {
   run_script("target_rho.R")
+  run_script("make_stall_count_effects.R")
   run_script("render_homogeneous_outputs.R", args)
 } else if (task == "smoke") {
   run_script("homogeneous_sim.R", c("--mode=fresh", "--smoke",

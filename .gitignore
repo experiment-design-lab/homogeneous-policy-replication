@@ -6,10 +6,11 @@
 .Ruserdata
 .Rproj.user/
 
-# Distribute only the synthetic simulation bundle from data/.
+# Allow only the simulation bundle and the aggregate Figure 2 estimates.
 /data/*
 !/data/README.md
 !/data/homogeneous_sims.rds
+!/data/stall_count_effects.csv
 
 # Local build and editor files.
 .DS_Store

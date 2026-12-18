@@ -1,13 +1,15 @@
 # Designing Multi-Arm Experiments for Global Average Treatment Effects under Partial Interference
 
 Replication materials for the paper by Molly Offer-Westort and Drew Dimmery.
-This repository reproduces Figure 1, Figure 3, and the simulation tables, and provides the Lean companion.
-Figure 2 and the application analysis require data that are not included in this repository.
+This repository reproduces Figures 1–3 and the simulation tables and includes the Lean companion.
+Figure 2 uses [aggregate estimates](data/README.md) from the user-level and user–video randomized experiments.
+The underlying Facebook data are proprietary.
+The files needed to reproduce the rest of the application analysis are unavailable.
 
 ## Setup
 
-Use R 4.4.2.
-From the repository root, install renv if needed and restore the packages listed in `renv.lock`:
+Use R 4.4.2 with Cairo graphics support for the Figure 2 PDF.
+From the repository root, install renv if needed and restore the packages listed in `renv.lock`.
 
 ```sh
 Rscript --vanilla -e 'if (!requireNamespace("renv", quietly=TRUE)) install.packages("renv", repos="https://cloud.r-project.org")'
@@ -15,23 +17,25 @@ Rscript --vanilla scripts/setup.R
 ```
 
 Setup installs the pinned packages into a project-local library, which the replication commands use automatically.
-The first setup requires internet access; installing source packages may also require compiler tools and system libraries.
+The first setup requires internet access.
+Installing source packages may also require compiler tools and system libraries.
 
 ## Reproduce the figures and tables
 
 The generated figures and tables are included under `paper/`.
-Regenerate them with:
+Run the following command from the repository root to regenerate them.
 
 ```sh
 Rscript --vanilla scripts/run.R render
 ```
 
-The render command reads `data/homogeneous_sims.rds` and writes:
+The render command reads `data/stall_count_effects.csv` for Figure 2 and `data/homogeneous_sims.rds` for Figure 3 and the simulation tables.
 
 | Paper output | File |
 |---|---|
-| Figure 1: assignment regimes | [paper/figures/target_rho.png](paper/figures/target_rho.png) |
-| Figure 3: simulation RMSE | [paper/figures/homog03.pdf](paper/figures/homog03.pdf) |
+| Figure 1 — Assignment regimes | [paper/figures/target_rho.png](paper/figures/target_rho.png) |
+| Figure 2 — Stall-count effects relative to control | [paper/figures/stall_count_effects.pdf](paper/figures/stall_count_effects.pdf) |
+| Figure 3 — Simulation RMSE | [paper/figures/homog03.pdf](paper/figures/homog03.pdf) |
 | Simulation results at each estimator's minimum-RMSE design | [paper/tables/homogeneous_sim_results_summary.tex](paper/tables/homogeneous_sim_results_summary.tex) |
 | Selected simulation results | [paper/tables/homogeneous_sim_results.tex](paper/tables/homogeneous_sim_results.tex) |
 
